@@ -1,16 +1,6 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-
-<!-- PWA Manifest & Tema Warna Mobile -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#059669">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-
-
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kejiranan Kita</title>
@@ -20,21 +10,31 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Supabase JS Library -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#059669">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        /* Smooth transition untuk menu */
+        .submenu-panel { transition: all 0.3s ease-in-out; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 pb-24">
+<body class="text-slate-800 pb-28 antialiased selection:bg-emerald-500 selection:text-white">
 
-    <!-- HEADER -->
-    <header class="bg-emerald-600 text-white p-4 sticky top-0 z-50 shadow-md flex justify-between items-center">
-        <div>
-            <h1 class="font-bold text-base">Taman Kejiranan Kita</h1>
-            <p id="userRoleBadge" class="text-[10px] text-emerald-100">Mod Pelawat (Guest)</p>
+    <!-- HEADER MODEN -->
+    <header class="bg-emerald-600 text-white px-4 py-3.5 sticky top-0 z-50 shadow-md flex justify-between items-center backdrop-blur-md bg-emerald-600/95">
+        <div class="flex items-center space-x-2.5">
+            <div class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white font-bold text-xs shadow-inner">
+                <i class="fa-solid fa-city"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-sm tracking-tight leading-tight">Taman Kejiranan Kita</h1>
+                <p id="userRoleBadge" class="text-[10px] text-emerald-100 font-medium">Mod Pelawat (Guest)</p>
+            </div>
         </div>
         <div id="header-action-btn">
-            <button onclick="showAuthScreen()" class="bg-emerald-700 text-xs px-2.5 py-1.5 rounded-lg font-semibold border border-emerald-500">
+            <button onclick="showAuthScreen()" class="bg-emerald-700/80 hover:bg-emerald-800 text-xs px-3 py-1.5 rounded-lg font-semibold border border-emerald-500/50 shadow-sm transition">
                 Log Masuk
             </button>
         </div>
@@ -44,50 +44,50 @@
     <main class="max-w-md mx-auto p-4 space-y-4">
 
         <!-- 1. SEKSYEN AUTHENTICATION (LOGIN / REGISTER) -->
-        <div id="auth-section" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-4 hidden">
-            <div class="text-center space-y-1">
-                <div class="bg-emerald-100 text-emerald-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto text-xl mb-2">
-                    <i class="fa-solid fa-users-rectangle"></i>
+        <div id="auth-section" class="bg-white p-6 rounded-3xl shadow-xl border border-slate-100 space-y-5 hidden">
+            <div class="text-center space-y-1.5 pt-2">
+                <div class="bg-emerald-50 text-emerald-600 w-14 h-14 rounded-2xl flex items-center justify-center mx-auto text-2xl shadow-sm border border-emerald-100/60 mb-3">
+                    <i class="fa-solid fa-shield-halved"></i>
                 </div>
-                <h2 id="auth-title" class="font-bold text-lg text-slate-800">Log Masuk Penduduk</h2>
-                <p class="text-xs text-slate-500">Nikmati akses penuh eksklusif penduduk taman.</p>
+                <h2 id="auth-title" class="font-bold text-xl text-slate-800 tracking-tight">Log Masuk Penduduk</h2>
+                <p class="text-xs text-slate-400">Akses eksklusif komuniti taman dalam hujung jari.</p>
             </div>
 
-            <form id="formAuth" class="space-y-3">
-                <div id="extra-register-fields" class="space-y-3 hidden">
+            <form id="formAuth" class="space-y-3.5">
+                <div id="extra-register-fields" class="space-y-3.5 hidden">
                     <div>
                         <label class="text-xs font-semibold text-slate-600">Nama Penuh</label>
-                        <input type="text" id="regNama" class="w-full mt-1 p-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Cth: Wan">
+                        <input type="text" id="regNama" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500 transition" placeholder="Cth: Wan">
                     </div>
                     <div>
                         <label class="text-xs font-semibold text-slate-600">No Rumah / Unit</label>
-                        <input type="text" id="regNoRumah" class="w-full mt-1 p-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Cth: No 12, Jln Mawar">
+                        <input type="text" id="regNoRumah" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500 transition" placeholder="Cth: No 12, Jln Mawar">
                     </div>
                     <div>
                         <label class="text-xs font-semibold text-slate-600">No Telefon</label>
-                        <input type="text" id="regNoTel" class="w-full mt-1 p-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Cth: 0123456789">
+                        <input type="text" id="regNoTel" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500 transition" placeholder="Cth: 0123456789">
                     </div>
                 </div>
 
                 <div>
                     <label class="text-xs font-semibold text-slate-600">E-mel</label>
-                    <input type="email" id="authEmail" required class="w-full mt-1 p-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-emerald-500" placeholder="nama@email.com">
+                    <input type="email" id="authEmail" required class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500 transition" placeholder="nama@email.com">
                 </div>
                 <div>
                     <label class="text-xs font-semibold text-slate-600">Kata Laluan (Password)</label>
-                    <input type="password" id="authPassword" required class="w-full mt-1 p-2 border rounded-lg text-sm outline-none focus:ring-2 focus:ring-emerald-500" placeholder="******">
+                    <input type="password" id="authPassword" required class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500 transition" placeholder="••••••••">
                 </div>
 
-                <button type="submit" id="btnAuthSubmit" class="w-full bg-emerald-600 text-white py-2.5 rounded-lg font-semibold text-sm shadow hover:bg-emerald-700 transition">
+                <button type="submit" id="btnAuthSubmit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-semibold text-sm shadow-md shadow-emerald-600/20 transition active:scale-[0.98]">
                     Log Masuk
                 </button>
             </form>
 
-            <div class="text-center pt-2 space-y-2">
-                <button type="button" onclick="toggleAuthMode()" id="toggleAuthText" class="block w-full text-xs text-emerald-600 font-semibold underline">
+            <div class="text-center pt-2 space-y-2.5 border-t border-slate-100">
+                <button type="button" onclick="toggleAuthMode()" id="toggleAuthText" class="block w-full text-xs text-emerald-600 font-semibold hover:underline">
                     Belum ada akaun? Daftar Penduduk Baru
                 </button>
-                <button type="button" onclick="enterGuestMode()" class="block w-full text-xs text-slate-500 font-medium">
+                <button type="button" onclick="enterGuestMode()" class="block w-full text-xs text-slate-400 font-medium hover:text-slate-600">
                     ← Kembali ke Mod Pelawat (Guest)
                 </button>
             </div>
@@ -96,115 +96,162 @@
         <!-- 2. SEKSYEN UTAMA APPS (DASHBOARD) -->
         <div id="app-main-content" class="space-y-4">
             
-            <!-- Banner Pengumuman -->
-            <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg shadow-sm">
-                <div class="flex items-center space-x-3">
-                    <i class="fa-solid fa-bullhorn text-amber-500 text-xl"></i>
-                    <div>
-                        <h2 class="font-semibold text-sm text-amber-900">Gotong-Royong Perdana</h2>
-                        <p class="text-xs text-amber-700">Ahad ni pukul 8.00 pagi di Padang Utama.</p>
-                    </div>
+            <!-- Banner Pengumuman Elegan -->
+            <div class="bg-gradient-to-r from-amber-500 to-amber-600 text-white p-4 rounded-2xl shadow-md flex items-center space-x-3.5 relative overflow-hidden">
+                <div class="absolute -right-4 -bottom-4 text-amber-400/20 text-7xl pointer-events-none">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <div class="bg-white/20 p-2.5 rounded-xl text-white backdrop-blur-sm shrink-0">
+                    <i class="fa-solid fa-bullhorn text-lg"></i>
+                </div>
+                <div class="relative z-10">
+                    <span class="text-[10px] bg-amber-700/50 text-amber-100 font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Pengumuman</span>
+                    <h2 class="font-bold text-sm mt-1">Gotong-Royong Perdana</h2>
+                    <p class="text-xs text-amber-100 mt-0.5">Ahad ni pukul 8.00 pagi di Padang Utama.</p>
                 </div>
             </div>
 
-            <!-- MENU GRID UTAMA -->
-            <div class="grid grid-cols-4 gap-2 pt-1">
-                <button onclick="switchSubMenu('sub-aduan')" class="flex flex-col items-center bg-white p-2.5 rounded-xl shadow-sm border border-slate-100 hover:bg-slate-50">
-                    <div class="bg-rose-100 text-rose-600 p-2.5 rounded-full mb-1 text-sm"><i class="fa-solid fa-triangle-exclamation"></i></div>
-                    <span class="text-[11px] font-medium">Aduan</span>
-                </button>
-                <button onclick="switchSubMenu('sub-tabung')" class="flex flex-col items-center bg-white p-2.5 rounded-xl shadow-sm border border-slate-100 hover:bg-slate-50">
-                    <div class="bg-emerald-100 text-emerald-600 p-2.5 rounded-full mb-1 text-sm"><i class="fa-solid fa-wallet"></i></div>
-                    <span class="text-[11px] font-medium">Tabung</span>
-                </button>
-                <button onclick="switchSubMenu('sub-sumbangan')" class="flex flex-col items-center bg-white p-2.5 rounded-xl shadow-sm border border-slate-100 hover:bg-slate-50">
-                    <div class="bg-amber-100 text-amber-600 p-2.5 rounded-full mb-1 text-sm"><i class="fa-solid fa-hand-holding-dollar"></i></div>
-                    <span class="text-[11px] font-medium">Sumbang</span>
-                </button>
-                <button onclick="switchSubMenu('sub-direktori')" class="flex flex-col items-center bg-white p-2.5 rounded-xl shadow-sm border border-slate-100 hover:bg-slate-50">
-                    <div class="bg-blue-100 text-blue-600 p-2.5 rounded-full mb-1 text-sm"><i class="fa-solid fa-store"></i></div>
-                    <span class="text-[11px] font-medium">Direktori</span>
-                </button>
-                <button onclick="switchSubMenu('sub-events')" class="flex flex-col items-center bg-white p-2.5 rounded-xl shadow-sm border border-slate-100 hover:bg-slate-50 col-span-2">
-                    <div class="bg-purple-100 text-purple-600 p-2.5 rounded-full mb-1 text-sm"><i class="fa-solid fa-calendar-days"></i></div>
-                    <span class="text-[11px] font-medium">Aktiviti / Events</span>
-                </button>
-                <button onclick="switchSubMenu('sub-emall')" class="flex flex-col items-center bg-white p-2.5 rounded-xl shadow-sm border border-slate-100 hover:bg-slate-50 col-span-2">
-                    <div class="bg-indigo-100 text-indigo-600 p-2.5 rounded-full mb-1 text-sm"><i class="fa-solid fa-bag-shopping"></i></div>
-                    <span class="text-[11px] font-medium">E-Mall Penduduk</span>
-                </button>
+            <!-- MENU GRID UTAMA (STYLE E-WALLET & MODEN) -->
+            <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-100/80">
+                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-1 mb-2.5">Menu Utama Portal</p>
+                <div class="grid grid-cols-4 gap-2">
+                    <button onclick="switchSubMenu('sub-aduan')" class="group flex flex-col items-center p-2.5 rounded-xl hover:bg-slate-50 transition">
+                        <div class="w-11 h-11 bg-rose-50 group-hover:bg-rose-100 text-rose-500 rounded-2xl flex items-center justify-center mb-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-triangle-exclamation text-sm"></i>
+                        </div>
+                        <span class="text-[11px] font-semibold text-slate-600">Aduan</span>
+                    </button>
+                    <button onclick="switchSubMenu('sub-tabung')" class="group flex flex-col items-center p-2.5 rounded-xl hover:bg-slate-50 transition">
+                        <div class="w-11 h-11 bg-emerald-50 group-hover:bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-wallet text-sm"></i>
+                        </div>
+                        <span class="text-[11px] font-semibold text-slate-600">Tabung</span>
+                    </button>
+                    <button onclick="switchSubMenu('sub-sumbangan')" class="group flex flex-col items-center p-2.5 rounded-xl hover:bg-slate-50 transition">
+                        <div class="w-11 h-11 bg-amber-50 group-hover:bg-amber-100 text-amber-500 rounded-2xl flex items-center justify-center mb-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-hand-holding-dollar text-sm"></i>
+                        </div>
+                        <span class="text-[11px] font-semibold text-slate-600">Sumbang</span>
+                    </button>
+                    <button onclick="switchSubMenu('sub-direktori')" class="group flex flex-col items-center p-2.5 rounded-xl hover:bg-slate-50 transition">
+                        <div class="w-11 h-11 bg-blue-50 group-hover:bg-blue-100 text-blue-500 rounded-2xl flex items-center justify-center mb-1.5 shadow-sm transition">
+                            <i class="fa-solid fa-store text-sm"></i>
+                        </div>
+                        <span class="text-[11px] font-semibold text-slate-600">Direktori</span>
+                    </button>
+                    <button onclick="switchSubMenu('sub-events')" class="group flex items-center p-2.5 bg-slate-50 hover:bg-purple-50 rounded-xl transition col-span-2 space-x-3 border border-slate-100">
+                        <div class="w-10 h-10 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-calendar-days text-sm"></i>
+                        </div>
+                        <div class="text-left leading-tight">
+                            <span class="text-[11px] font-bold text-slate-700 block">Aktiviti Taman</span>
+                            <span class="text-[9px] text-slate-400">Upcoming & Past</span>
+                        </div>
+                    </button>
+                    <button onclick="switchSubMenu('sub-emall')" class="group flex items-center p-2.5 bg-slate-50 hover:bg-indigo-50 rounded-xl transition col-span-2 space-x-3 border border-slate-100">
+                        <div class="w-10 h-10 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-bag-shopping text-sm"></i>
+                        </div>
+                        <div class="text-left leading-tight">
+                            <span class="text-[11px] font-bold text-slate-700 block">E-Mall Komuniti</span>
+                            <span class="text-[9px] text-slate-400">Jual & Beli Lokal</span>
+                        </div>
+                    </button>
+                </div>
             </div>
 
             <!-- SUB-MENU SECTION (MODUL CONTAINER) -->
-            <div id="submenu-container" class="space-y-4 pt-2">
+            <div id="submenu-container" class="space-y-4">
                 
                 <!-- 1. MODUL ADUAN -->
                 <div id="sub-aduan" class="submenu-panel space-y-3">
-                    <div id="aduan-form-box" class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
-                        <!-- Kandang borang atau mesej peringatan tetamu -->
+                    <div id="aduan-form-box" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80">
+                        <!-- Render dinamik ikut status guest/resident -->
                     </div>
-                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-2">
-                        <h3 class="font-bold text-xs text-slate-700">Status & Aduan Terkini</h3>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-xs text-slate-700 uppercase tracking-wide">Status & Aduan Terkini</h3>
+                            <button onclick="loadAduan()" class="text-[11px] text-emerald-600 font-semibold hover:underline">Refresh</button>
+                        </div>
                         <div id="senaraiAduan" class="space-y-2 text-xs"></div>
                     </div>
                 </div>
 
                 <!-- 2. MODUL TABUNG & YURAN -->
                 <div id="sub-tabung" class="submenu-panel space-y-3 hidden">
-                    <div class="bg-emerald-600 text-white p-5 rounded-2xl shadow-md text-center space-y-1">
-                        <p class="text-xs text-emerald-100">Baki Semasa Tabung Kejiranan</p>
-                        <h2 class="text-2xl font-bold">RM 12,450.00</h2>
-                        <p class="text-[10px] text-emerald-200">Kemaskini Terakhir: Julai 2026</p>
+                    <div class="bg-gradient-to-br from-emerald-600 to-emerald-800 text-white p-6 rounded-3xl shadow-lg text-center space-y-1.5 relative overflow-hidden">
+                        <div class="absolute -right-6 -top-6 text-white/10 text-9xl pointer-events-none">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <p class="text-xs text-emerald-100 font-medium tracking-wide">Baki Semasa Tabung Kejiranan</p>
+                        <h2 class="text-3xl font-extrabold tracking-tight">RM 12,450.00</h2>
+                        <div class="inline-block bg-emerald-500/40 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] text-emerald-100 mt-1 font-medium">
+                            <i class="fa-solid fa-circle-check text-[9px]"></i> Kemaskini Terakhir: Julai 2026
+                        </div>
                     </div>
-                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-2 text-xs">
-                        <h3 class="font-bold text-slate-700">Penyata Ringkas Kewangan</h3>
-                        <div class="flex justify-between border-b py-1.5 text-slate-600">
-                            <span>Kutipan Yuran Bulanan</span>
-                            <span class="font-semibold text-emerald-600">+ RM 1,200.00</span>
-                        </div>
-                        <div class="flex justify-between border-b py-1.5 text-slate-600">
-                            <span>Upah Pembersihan Longkang</span>
-                            <span class="font-semibold text-rose-600">- RM 350.00</span>
-                        </div>
-                        <div class="flex justify-between py-1.5 text-slate-600">
-                            <span>Pembaikan Lampu Jalan</span>
-                            <span class="font-semibold text-rose-600">- RM 180.00</span>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-3 text-xs">
+                        <h3 class="font-bold text-slate-700 uppercase tracking-wide text-[11px]">Penyata Ringkas Kewangan</h3>
+                        <div class="space-y-2.5">
+                            <div class="flex justify-between items-center border-b border-slate-100 pb-2 text-slate-600">
+                                <span>Kutipan Yuran Bulanan</span>
+                                <span class="font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">+ RM 1,200.00</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-slate-100 pb-2 text-slate-600">
+                                <span>Upah Pembersihan Longkang</span>
+                                <span class="font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md">- RM 350.00</span>
+                            </div>
+                            <div class="flex justify-between items-center py-1 text-slate-600">
+                                <span>Pembaikan Lampu Jalan</span>
+                                <span class="font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md">- RM 180.00</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- 3. MODUL SUMBANGAN -->
                 <div id="sub-sumbangan" class="submenu-panel space-y-3 hidden">
-                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3 text-xs">
-                        <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
-                            <i class="fa-solid fa-hand-holding-dollar text-amber-600"></i> Sumbangan & Infaq Kejiranan
-                        </h3>
-                        <p class="text-slate-600">Terima kasih kerana ingin menyumbang! Sila salurkan ke akaun rasmi persatuan:</p>
-                        <div class="bg-slate-50 p-3 rounded-xl border space-y-1">
-                            <p><strong>Bank:</strong> Maybank</p>
-                            <p><strong>No Akaun:</strong> 5123 4567 8901 (Persatuan Penduduk)</p>
-                            <p><strong>Rujukan:</strong> Sumbangan Am</p>
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-3.5 text-xs">
+                        <div class="flex items-center space-x-2.5">
+                            <div class="w-10 h-10 bg-amber-50 text-amber-500 rounded-xl flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-hand-holding-dollar text-base"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-800">Sumbangan & Infaq Kejiranan</h3>
+                                <p class="text-[11px] text-slate-400">Salurkan infaq untuk program aktiviti taman</p>
+                            </div>
                         </div>
-                        <button onclick="alert('Sila hantar resit kepada Bendahari AJK lepas sumbangan dibuat, Wan!')" class="w-full bg-amber-600 text-white py-2 rounded-lg font-semibold shadow">Hantar Resit / Bukti</button>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/60 space-y-2">
+                            <div class="flex justify-between"><span class="text-slate-500">Bank:</span> <strong class="text-slate-700">Maybank</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-500">No Akaun:</span> <strong class="text-slate-700">5123 4567 8901</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Nama Pemenang:</span> <strong class="text-slate-700">Persatuan Penduduk</strong></div>
+                            <div class="flex justify-between"><span class="text-slate-500">Rujukan:</span> <strong class="text-slate-700">Sumbangan Am</strong></div>
+                        </div>
+                        <button onclick="alert('Sila hantar resit kepada Bendahari AJK lepas sumbangan dibuat, Wan!')" class="w-full bg-amber-500 hover:bg-amber-600 text-white py-2.5 rounded-xl font-semibold shadow-sm transition">
+                            Hantar Resit / Bukti Pembayaran
+                        </button>
                     </div>
                 </div>
 
                 <!-- 4. MODUL DIREKTORI PERNIAGAAN -->
                 <div id="sub-direktori" class="submenu-panel space-y-3 hidden">
-                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3 text-xs">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-3.5 text-xs">
                         <div class="flex justify-between items-center">
-                            <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-store text-blue-600"></i> Direktori Bisnes Penduduk</h3>
-                            <button onclick="checkResidentAction('Daftar Bisnes')" class="bg-blue-600 text-white px-2.5 py-1 rounded-lg text-[10px] font-semibold">Daftar Bisnes</button>
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-store text-blue-500 mr-1.5"></i> Direktori Bisnes Penduduk</h3>
+                                <p class="text-[11px] text-slate-400 mt-0.5">Sokong peniaga lokal taman kita</p>
+                            </div>
+                            <button onclick="checkResidentAction('Daftar Bisnes')" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1.5 rounded-xl text-[10px] font-semibold shadow-sm transition">
+                                + Daftar Bisnes
+                            </button>
                         </div>
-                        <p class="text-[11px] text-slate-500">Sokong peniaga lokal taman kita!</p>
                         <div class="space-y-2 pt-1">
-                            <div class="bg-slate-50 p-3 rounded-xl border space-y-1">
-                                <div class="flex justify-between font-bold text-slate-800">
+                            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 space-y-1.5 hover:border-blue-200 transition">
+                                <div class="flex justify-between items-center font-bold text-slate-800 text-sm">
                                     <span>Kak Siti Nasi Lemak</span>
-                                    <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">No 14</span>
+                                    <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-md font-semibold">No 14</span>
                                 </div>
-                                <p class="text-slate-600">Nasi lemak bungkus panas setiap pagi.</p>
-                                <p class="text-[10px] text-blue-600 font-semibold"><i class="fa-solid fa-phone"></i> 012-3456789</p>
+                                <p class="text-slate-500">Nasi lemak bungkus panas setiap pagi.</p>
+                                <p class="text-[11px] text-blue-600 font-semibold pt-0.5"><i class="fa-solid fa-phone mr-1"></i> 012-3456789</p>
                             </div>
                         </div>
                     </div>
@@ -212,26 +259,28 @@
 
                 <!-- 5. MODUL AKTIVITI / EVENTS -->
                 <div id="sub-events" class="submenu-panel space-y-3 hidden">
-                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3 text-xs">
-                        <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-calendar-days text-purple-600"></i> Kalendar Aktiviti Taman</h3>
-                        <div class="space-y-2">
-                            <p class="font-bold text-purple-700 text-xs uppercase tracking-wide pt-1">📌 Upcoming Events</p>
-                            <div class="bg-purple-50 p-3 rounded-xl border border-purple-100 space-y-1">
-                                <div class="flex justify-between font-bold text-slate-800">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-4 text-xs">
+                        <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-calendar-days text-purple-600 mr-1.5"></i> Kalendar Aktiviti Taman</h3>
+                        
+                        <div class="space-y-2.5">
+                            <p class="font-bold text-purple-700 text-[11px] uppercase tracking-wider">📌 Upcoming Events</p>
+                            <div class="bg-purple-50/70 p-3.5 rounded-2xl border border-purple-100 space-y-1">
+                                <div class="flex justify-between font-bold text-slate-800 text-sm">
                                     <span>Gotong-Royong Perdana</span>
-                                    <span class="text-[10px] bg-purple-200 text-purple-800 px-2 py-0.5 rounded">Ahad, 8 Pagi</span>
+                                    <span class="text-[10px] bg-purple-200 text-purple-800 px-2 py-0.5 rounded-md font-semibold">Ahad, 8 Pagi</span>
                                 </div>
                                 <p class="text-slate-600">Berkumpul di Padang Utama bawa peralatan masing-masing.</p>
                             </div>
                         </div>
-                        <div class="space-y-2 pt-2">
-                            <p class="font-bold text-slate-500 text-xs uppercase tracking-wide">📸 Past Events (Galeri)</p>
-                            <div class="bg-slate-50 p-3 rounded-xl border space-y-1">
-                                <div class="flex justify-between font-bold text-slate-800">
+
+                        <div class="space-y-2.5 pt-1">
+                            <p class="font-bold text-slate-400 text-[11px] uppercase tracking-wider">📸 Past Events (Galeri)</p>
+                            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 space-y-1">
+                                <div class="flex justify-between font-bold text-slate-800 text-sm">
                                     <span>Sukaneka Hari Raya</span>
-                                    <span class="text-[10px] text-slate-500">Mei 2026</span>
+                                    <span class="text-[10px] text-slate-400 font-medium">Mei 2026</span>
                                 </div>
-                                <p class="text-slate-600">Meriah sambutan dihadiri lebih 50 keluarga penduduk.</p>
+                                <p class="text-slate-500">Meriah sambutan dihadiri lebih 50 keluarga penduduk.</p>
                             </div>
                         </div>
                     </div>
@@ -239,20 +288,24 @@
 
                 <!-- 6. MODUL E-MALL PENDUDUK -->
                 <div id="sub-emall" class="submenu-panel space-y-3 hidden">
-                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 space-y-3 text-xs">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-3.5 text-xs">
                         <div class="flex justify-between items-center">
-                            <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-bag-shopping text-indigo-600"></i> E-Mall Komuniti</h3>
-                            <button onclick="checkResidentAction('Iklan Barang')" class="bg-indigo-600 text-white px-2.5 py-1 rounded-lg text-[10px] font-semibold">+ Iklan Barang</button>
+                            <div>
+                                <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-bag-shopping text-indigo-500 mr-1.5"></i> E-Mall Komuniti</h3>
+                                <p class="text-[11px] text-slate-400 mt-0.5">Ruang iklan terpakai & jualan warga taman</p>
+                            </div>
+                            <button onclick="checkResidentAction('Iklan Barang')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-xl text-[10px] font-semibold shadow-sm transition">
+                                + Iklan Barang
+                            </button>
                         </div>
-                        <p class="text-[11px] text-slate-500">Ruang iklan barangan terpakai / jualan penduduk.</p>
                         <div class="space-y-2 pt-1">
-                            <div class="bg-slate-50 p-3 rounded-xl border space-y-1">
-                                <div class="flex justify-between font-bold text-slate-800">
+                            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 space-y-1.5 hover:border-indigo-200 transition">
+                                <div class="flex justify-between items-center font-bold text-slate-800 text-sm">
                                     <span>Basikal Budak Terpakai</span>
-                                    <span class="text-indigo-600 font-bold">RM 50</span>
+                                    <span class="text-indigo-600 font-bold bg-indigo-50 px-2 py-0.5 rounded-md">RM 50</span>
                                 </div>
-                                <p class="text-slate-600">Keadaan masih elok, anak dah besar.</p>
-                                <p class="text-[10px] text-slate-400">Penjual: En. Rizal (No 22)</p>
+                                <p class="text-slate-500">Keadaan masih elok, anak dah besar.</p>
+                                <p class="text-[10px] text-slate-400 font-medium pt-0.5">Penjual: En. Rizal (No 22)</p>
                             </div>
                         </div>
                     </div>
@@ -260,16 +313,22 @@
 
             </div>
 
-            <!-- TIKTOK FEED SECTION -->
-            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
-                <div class="flex justify-between items-center mb-3">
-                    <h3 class="font-bold text-sm text-slate-700 flex items-center gap-2">
+            <!-- TIKTOK FEED SECTION MODEN -->
+            <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-3">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
                         <i class="fa-brands fa-tiktok text-black"></i> Update TikTok Kejiranan
                     </h3>
                 </div>
-                <div class="bg-slate-900 text-white rounded-xl h-48 flex flex-col justify-center items-center p-4 text-center">
-                    <i class="fa-solid fa-play-circle text-4xl mb-2 text-emerald-400"></i>
-                    <p class="text-xs text-slate-300">Video TikTok aktiviti terkini akan dipaparkan di sini secara automatik nanti!</p>
+                <div class="bg-slate-900 text-white rounded-2xl h-44 flex flex-col justify-center items-center p-4 text-center shadow-inner relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div class="relative z-10 space-y-1">
+                        <div class="w-10 h-10 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-1 border border-emerald-500/30">
+                            <i class="fa-solid fa-play text-sm"></i>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-200">Video TikTok Aktiviti Terkini</p>
+                        <p class="text-[10px] text-slate-400">Akan dipaparkan secara automatik di sini.</p>
+                    </div>
                 </div>
             </div>
 
@@ -279,8 +338,6 @@
 
     <!-- SCRIPT LOGIK SISTEM -->
     <script>
-       
-        // Kunci Supabase Rasmi Kau (Sudah Dibersihkan)
         const SUPABASE_URL = 'https://garktzkiarzjdqlbyybh.supabase.co';
         const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdhcmt0emtpYXJ6amRxbGJ5eWJoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzMDcxODgsImV4cCI6MjEwMDg4MzE4OH0.8MP7tKK5FXIP9FRekxkgF6uXATQuZaxaK9f_eZ7QMJI';
         
@@ -288,7 +345,7 @@
 
         let isRegisterMode = false;
         let currentUser = null;
-        let currentUserRole = 'guest'; // 'guest', 'penduduk', 'ajk'
+        let currentUserRole = 'guest';
 
         document.addEventListener("DOMContentLoaded", async () => {
             const { data: { session } } = await _supabase.auth.getSession();
@@ -304,7 +361,7 @@
             currentUserRole = 'guest';
             document.getElementById('userRoleBadge').innerText = 'Mod Pelawat (Guest)';
             document.getElementById('header-action-btn').innerHTML = `
-                <button onclick="showAuthScreen()" class="bg-emerald-700 text-xs px-2.5 py-1.5 rounded-lg font-semibold border border-emerald-500">
+                <button onclick="showAuthScreen()" class="bg-emerald-700/80 hover:bg-emerald-800 text-xs px-3 py-1.5 rounded-lg font-semibold border border-emerald-500/50 shadow-sm transition">
                     Log Masuk
                 </button>
             `;
@@ -416,7 +473,7 @@
             }
 
             document.getElementById('header-action-btn').innerHTML = `
-                <button onclick="logoutUser()" class="bg-emerald-700 text-xs px-2.5 py-1.5 rounded-lg font-semibold border border-emerald-500">
+                <button onclick="logoutUser()" class="bg-emerald-700/80 hover:bg-emerald-800 text-xs px-3 py-1.5 rounded-lg font-semibold border border-emerald-500/50 shadow-sm transition">
                     Keluar
                 </button>
             `;
@@ -442,17 +499,18 @@
             }
         }
 
-        // Render Bahagian Aduan ikut jenis user (Guest vs Resident)
         async function renderAduanSection() {
             const formBox = document.getElementById('aduan-form-box');
             
             if (currentUserRole === 'guest') {
                 formBox.innerHTML = `
-                    <div class="text-center py-4 space-y-2">
-                        <div class="text-amber-500 text-2xl"><i class="fa-solid fa-lock"></i></div>
+                    <div class="text-center py-4 space-y-2.5">
+                        <div class="w-12 h-12 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center mx-auto text-lg shadow-sm border border-amber-100">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
                         <h3 class="font-bold text-sm text-slate-800">Khusus Untuk Penduduk Sah</h3>
-                        <p class="text-xs text-slate-500">Sila log masuk atau daftar akaun penduduk untuk menghantar aduan rasmi kepada AJK.</p>
-                        <button onclick="showAuthScreen()" class="mt-2 bg-emerald-600 text-white text-xs px-4 py-2 rounded-lg font-semibold shadow">
+                        <p class="text-xs text-slate-400 max-w-xs mx-auto">Sila log masuk atau daftar akaun penduduk untuk menghantar aduan rasmi kepada AJK.</p>
+                        <button onclick="showAuthScreen()" class="mt-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-4 py-2.5 rounded-xl font-semibold shadow-md shadow-emerald-600/20 transition">
                             Log Masuk / Daftar Sekarang
                         </button>
                     </div>
@@ -465,7 +523,7 @@
                     <form id="formAduan" class="space-y-3 text-xs" onsubmit="submitAduan(event)">
                         <div>
                             <label class="font-semibold text-slate-600">Kategori Masalah</label>
-                            <select id="kategori" class="w-full mt-1 p-2 border rounded-lg bg-white outline-none">
+                            <select id="kategori" class="w-full mt-1 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500 transition">
                                 <option value="Lampu Jalan Rosak">Lampu Jalan Rosak</option>
                                 <option value="Longkang Tersumbat">Longkang Tersumbat</option>
                                 <option value="Sampah / Kebersihan">Sampah / Kebersihan</option>
@@ -474,9 +532,9 @@
                         </div>
                         <div>
                             <label class="font-semibold text-slate-600">Keterangan Lanjut</label>
-                            <textarea id="keterangan" rows="2" required class="w-full mt-1 p-2 border rounded-lg outline-none" placeholder="Huraikan masalah..."></textarea>
+                            <textarea id="keterangan" rows="2.5" required class="w-full mt-1 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500 transition" placeholder="Huraikan masalah..."></textarea>
                         </div>
-                        <button type="submit" id="btnSubmitAduan" class="w-full bg-emerald-600 text-white py-2 rounded-lg font-semibold shadow">Hantar Aduan</button>
+                        <button type="submit" id="btnSubmitAduan" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-semibold shadow-md shadow-emerald-600/20 transition">Hantar Aduan</button>
                     </form>
                 `;
             }
@@ -538,37 +596,37 @@
 
             container.innerHTML = '';
             data.forEach(item => {
-                let badgeColor = 'bg-amber-100 text-amber-800';
-                if(item.status === 'Sedang Diambil Tindakan') badgeColor = 'bg-blue-100 text-blue-800';
-                if(item.status === 'Selesai') badgeColor = 'bg-emerald-100 text-emerald-800';
+                let badgeColor = 'bg-amber-50 text-amber-700 border border-amber-200/60';
+                if(item.status === 'Sedang Diambil Tindakan') badgeColor = 'bg-blue-50 text-blue-700 border border-blue-200/60';
+                if(item.status === 'Selesai') badgeColor = 'bg-emerald-50 text-emerald-700 border border-emerald-200/60';
 
                 let adminControls = '';
                 if(currentUserRole === 'ajk') {
                     adminControls = `
-                        <div class="mt-2 pt-2 border-t border-slate-200 bg-amber-50 p-2 rounded-lg space-y-2">
-                            <p class="font-bold text-amber-900 text-[10px]">🛠️ Panel Kawalan AJK:</p>
-                            <select id="status_${item.id}" class="w-full p-1 border rounded text-xs bg-white">
+                        <div class="mt-2.5 pt-2.5 border-t border-slate-100 bg-amber-50/60 p-3 rounded-xl space-y-2">
+                            <p class="font-bold text-amber-900 text-[10px] uppercase tracking-wider">🛠️ Panel Kawalan AJK:</p>
+                            <select id="status_${item.id}" class="w-full p-1.5 border border-amber-200 rounded-lg text-xs bg-white outline-none">
                                 <option value="Baru" ${item.status === 'Baru' ? 'selected' : ''}>Baru</option>
                                 <option value="Sedang Diambil Tindakan" ${item.status === 'Sedang Diambil Tindakan' ? 'selected' : ''}>Sedang Diambil Tindakan</option>
                                 <option value="Selesai" ${item.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
                             </select>
-                            <input type="text" id="remark_${item.id}" value="${item.remark_admin || ''}" placeholder="Tulis tindakan/remark AJK..." class="w-full p-1 border rounded text-xs">
-                            <button onclick="updateAduan('${item.id}')" class="w-full bg-amber-600 text-white py-1 rounded text-xs font-semibold">Simpan Update</button>
+                            <input type="text" id="remark_${item.id}" value="${item.remark_admin || ''}" placeholder="Tulis tindakan/remark AJK..." class="w-full p-1.5 border border-amber-200 rounded-lg text-xs outline-none bg-white">
+                            <button onclick="updateAduan('${item.id}')" class="w-full bg-amber-600 hover:bg-amber-700 text-white py-1.5 rounded-lg text-xs font-semibold shadow-sm transition">Simpan Update</button>
                         </div>
                     `;
                 }
 
                 container.innerHTML += `
-                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2 shadow-sm">
+                    <div class="bg-slate-50/80 p-3.5 rounded-2xl border border-slate-100 space-y-2">
                         <div class="flex justify-between items-center">
-                            <span class="font-bold text-slate-800 text-sm">${item.kategori}</span>
-                            <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${badgeColor}">${item.status}</span>
+                            <span class="font-bold text-slate-800 text-xs">${item.kategori}</span>
+                            <span class="text-[10px] px-2.5 py-0.5 rounded-full font-bold ${badgeColor}">${item.status}</span>
                         </div>
-                        <p class="text-slate-600 text-xs">${item.keterangan}</p>
-                        <div class="bg-slate-100 p-2 rounded text-[11px] text-slate-700">
-                            <span class="font-semibold text-emerald-700">Remark AJK:</span> ${item.remark_admin || 'Belum ada maklum balas.'}
+                        <p class="text-slate-600 text-xs leading-relaxed">${item.keterangan}</p>
+                        <div class="bg-white p-2.5 rounded-xl border border-slate-100 text-[11px] text-slate-700">
+                            <span class="font-bold text-emerald-700">Remark AJK:</span> ${item.remark_admin || 'Belum ada maklum balas.'}
                         </div>
-                        <div class="flex justify-between text-[10px] text-slate-400 pt-1">
+                        <div class="flex justify-between text-[10px] text-slate-400 pt-0.5 font-medium">
                             <span>Oleh: ${item.nama_penghuni} (${item.no_rumah})</span>
                         </div>
                         ${adminControls}
