@@ -21,10 +21,10 @@
 </head>
 <body class="text-slate-800 pb-28 antialiased selection:bg-emerald-500 selection:text-white">
 
-    <!-- HEADER MODEN DENGAN PILIHAN BAHASA -->
+  <!-- HEADER MODEN DENGAN PILIHAN BAHASA (RESPONSIF PC & PHONE) -->
     <header class="bg-emerald-600 text-white px-4 py-3.5 sticky top-0 z-50 shadow-md flex justify-between items-center backdrop-blur-md bg-emerald-600/95">
         <div class="flex items-center space-x-2.5">
-            <div class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white font-bold text-xs shadow-inner">
+            <div class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white font-bold text-xs shadow-inner shrink-0">
                 <i class="fa-solid fa-city"></i>
             </div>
             <div>
@@ -32,9 +32,11 @@
                 <p id="userRoleBadge" class="text-[10px] text-emerald-100 font-medium">Mod Pelawat (Guest)</p>
             </div>
         </div>
-        <div class="flex items-center space-x-2">
+        
+        <!-- Kumpulan Butang Kanan (Bahasa & Login/Logout) - Dipaksa Supaya Sentiasa Papar -->
+        <div class="flex items-center space-x-2 shrink-0">
             <!-- Butang Tukar Bahasa -->
-            <button onclick="toggleLanguage()" id="btnLang" class="bg-emerald-700/60 hover:bg-emerald-800 text-[11px] px-2.5 py-1.5 rounded-lg font-bold border border-emerald-500/50 shadow-sm transition">
+            <button onclick="toggleLanguage()" id="btnLang" class="bg-emerald-700 hover:bg-emerald-800 text-xs px-3 py-1.5 rounded-lg font-bold border border-emerald-500 shadow-sm transition cursor-pointer">
                 EN
             </button>
             <div id="header-action-btn">
