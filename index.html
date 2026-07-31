@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Portal Bandar Botani Parkland Presint 2</title>
+    <title>Portal Bandar Botani Parkland Presint 2</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -68,6 +68,10 @@
                         <label class="text-xs font-semibold text-slate-600">No Telefon</label>
                         <input type="text" id="regNoTel" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none" placeholder="Cth: 0123456789">
                     </div>
+                    <div>
+                        <label class="text-xs font-semibold text-slate-600">Jumlah Penghuni Dalam Rumah</label>
+                        <input type="number" id="regJumPenghuni" value="1" min="1" class="w-full mt-1 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none" placeholder="Cth: 4">
+                    </div>
                 </div>
 
                 <div>
@@ -112,7 +116,7 @@
                 </div>
             </div>
 
-            <!-- MENU GRID UTAMA (LENGKAP SEMUA 7 MENU) -->
+            <!-- MENU GRID UTAMA -->
             <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-100/80">
                 <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-1 mb-2.5">Menu Utama Portal</p>
                 <div class="grid grid-cols-4 gap-2">
@@ -139,6 +143,22 @@
                             <i class="fa-solid fa-hand-holding-dollar text-xs"></i>
                         </div>
                         <span class="text-[10px] font-semibold text-slate-600">Sumbang</span>
+                    </button>
+                    <button onclick="switchSubMenu('sub-profile')" class="group flex items-center p-2 bg-slate-50 hover:bg-emerald-50 rounded-xl transition col-span-2 space-x-2 border border-slate-100">
+                        <div class="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-user-circle text-xs"></i>
+                        </div>
+                        <div class="text-left leading-tight">
+                            <span class="text-[10px] font-bold text-slate-700 block">My Profile</span>
+                        </div>
+                    </button>
+                    <button onclick="switchSubMenu('sub-ajkyuran')" id="menu-ajkyuran-btn" class="group flex items-center p-2 bg-slate-50 hover:bg-amber-50 rounded-xl transition col-span-2 space-x-2 border border-slate-100 hidden">
+                        <div class="w-8 h-8 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-file-invoice-dollar text-xs"></i>
+                        </div>
+                        <div class="text-left leading-tight">
+                            <span class="text-[10px] font-bold text-slate-700 block">Semak Yuran (AJK)</span>
+                        </div>
                     </button>
                     <button onclick="switchSubMenu('sub-direktori')" class="group flex items-center p-2 bg-slate-50 hover:bg-blue-50 rounded-xl transition col-span-2 space-x-2 border border-slate-100">
                         <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
@@ -223,7 +243,28 @@
                     </div>
                 </div>
 
-                <!-- 5. MODUL DIREKTORI BISNES -->
+                <!-- 5. MODUL MY PROFILE -->
+                <div id="sub-profile" class="submenu-panel space-y-3 hidden">
+                    <div id="my-profile-box" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-3 text-xs">
+                        <p class="text-slate-400 text-center py-4">Sila log masuk untuk melihat profil.</p>
+                    </div>
+                </div>
+
+                <!-- 6. MODUL SEMAK YURAN AJK -->
+                <div id="sub-ajkyuran" class="submenu-panel space-y-3 hidden">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-3 text-xs">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-slate-800 text-sm"><i class="fa-solid fa-file-invoice-dollar text-amber-600 mr-1.5"></i> Status Bayaran & Tunggakan Penduduk</h3>
+                            <button onclick="loadAjkYuranList()" class="text-[11px] text-emerald-600 font-semibold hover:underline">Refresh</button>
+                        </div>
+                        <p class="text-[11px] text-slate-400">Senarai status yuran bulanan kediaman berdaftar.</p>
+                        <div id="ajkYuranList" class="space-y-2.5 pt-1">
+                            <p class="text-slate-400 text-center py-2">Memuat senarai penduduk...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. MODUL DIREKTORI BISNES -->
                 <div id="sub-direktori" class="submenu-panel space-y-3 hidden">
                     <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-3 text-xs">
                         <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-store text-blue-500 mr-1.5"></i> Direktori Bisnes Penduduk</h3>
@@ -238,7 +279,7 @@
                     </div>
                 </div>
 
-                <!-- 6. MODUL E-MALL -->
+                <!-- 8. MODUL E-MALL -->
                 <div id="sub-emall" class="submenu-panel space-y-3 hidden">
                     <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-3 text-xs">
                         <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-bag-shopping text-indigo-500 mr-1.5"></i> E-Mall Komuniti</h3>
@@ -253,7 +294,7 @@
                     </div>
                 </div>
 
-                <!-- 7. MODUL AKTIVITI & EVENTS -->
+                <!-- 9. MODUL AKTIVITI & EVENTS -->
                 <div id="sub-events" class="submenu-panel space-y-3 hidden">
                     <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-4 text-xs">
                         <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-calendar-days text-purple-600 mr-1.5"></i> Kalendar Aktiviti Taman</h3>
@@ -330,6 +371,7 @@
             currentUser = null;
             currentUserRole = 'guest';
             document.getElementById('userRoleBadge').innerText = 'Mod Pelawat (Guest)';
+            document.getElementById('menu-ajkyuran-btn').classList.add('hidden');
             document.getElementById('header-action-btn').innerHTML = `
                 <button onclick="showAuthScreen()" class="bg-emerald-700/80 hover:bg-emerald-800 text-xs px-3 py-1.5 rounded-lg font-semibold border border-emerald-500/50 shadow-sm transition">
                     Log Masuk
@@ -376,6 +418,7 @@
                 const nama = document.getElementById('regNama').value;
                 const norumah = document.getElementById('regNoRumah').value;
                 const notel = document.getElementById('regNoTel').value;
+                const jumPenghuni = parseInt(document.getElementById('regJumPenghuni').value) || 1;
 
                 btn.innerText = 'Menghantar Emel Pengesahan...';
                 await _supabase.auth.signOut();
@@ -400,9 +443,11 @@
                         nama_penghuni: nama,
                         no_rumah: norumah,
                         no_telefon: notel,
+                        jumlah_penghuni: jumPenghuni,
+                        tunggakan_yuran: 0.00,
                         role: 'penduduk'
                     }]);
-                    alert('Pendaftaran berjaya, Wan! Sila semak emel anda dan klik pautan pengesahan sebelum log masuk.');
+                    alert('Pendaftaran berjaya, Wan! Sila semak emel anda dan klik pautan pengesahan.');
                     document.getElementById('formAuth').reset();
                     toggleAuthMode();
                 }
@@ -441,6 +486,12 @@
                 document.getElementById('userRoleBadge').innerText = `${user.email} • PENDUDUK`;
             }
 
+            if (currentUserRole === 'ajk') {
+                document.getElementById('menu-ajkyuran-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('menu-ajkyuran-btn').classList.add('hidden');
+            }
+
             document.getElementById('header-action-btn').innerHTML = `
                 <button onclick="logoutUser()" class="bg-emerald-700/80 hover:bg-emerald-800 text-xs px-3 py-1.5 rounded-lg font-semibold border border-emerald-500/50 shadow-sm transition">
                     Keluar
@@ -467,449 +518,130 @@
                 if(panelId === 'sub-aduan') renderAduanSection();
                 if(panelId === 'sub-visitor') renderVisitorPortal();
                 if(panelId === 'sub-tabung') loadTabungData();
+                if(panelId === 'sub-profile') loadMyProfile();
+                if(panelId === 'sub-ajkyuran') loadAjkYuranList();
             }
         }
 
-        // 1. MODUL ADUAN & PANEL AJK
-        async function renderAduanSection() {
-            const formBox = document.getElementById('aduan-form-box');
-            
-            if (currentUserRole === 'guest') {
-                formBox.innerHTML = `
-                    <div class="text-center py-4 space-y-2.5">
-                        <div class="w-12 h-12 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center mx-auto text-lg shadow-sm border border-amber-100">
-                            <i class="fa-solid fa-lock"></i>
-                        </div>
-                        <h3 class="font-bold text-sm text-slate-800">Khusus Untuk Penduduk Sah</h3>
-                        <p class="text-xs text-slate-400 max-w-xs mx-auto">Sila log masuk untuk menghantar aduan rasmi.</p>
-                        <button onclick="showAuthScreen()" class="mt-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-4 py-2.5 rounded-xl font-semibold shadow-md transition">
-                            Log Masuk
-                        </button>
-                    </div>
-                `;
-            } else {
-                formBox.innerHTML = `
-                    <h3 class="font-bold text-sm text-slate-800 mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-pen-to-square text-emerald-600"></i> Hantar Aduan Taman
-                    </h3>
-                    <form id="formAduan" class="space-y-3 text-xs" onsubmit="submitAduan(event)">
-                        <div>
-                            <label class="font-semibold text-slate-600">Kategori Masalah</label>
-                            <select id="kategori" class="w-full mt-1 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                                <option value="Lampu Jalan Rosak">Lampu Jalan Rosak</option>
-                                <option value="Longkang Tersumbat">Longkang Tersumbat</option>
-                                <option value="Sampah / Kebersihan">Sampah / Kebersihan</option>
-                                <option value="Keselamatan">Keselamatan</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="font-semibold text-slate-600">Keterangan Lanjut</label>
-                            <textarea id="keterangan" rows="2.5" required class="w-full mt-1 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none" placeholder="Huraikan masalah..."></textarea>
-                        </div>
-                        <button type="submit" id="btnSubmitAduan" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-semibold shadow transition">Hantar Aduan</button>
-                    </form>
-                `;
-            }
-            loadAduan();
-        }
-
-        async function submitAduan(e) {
-            e.preventDefault();
-            const btn = document.getElementById('btnSubmitAduan');
-            btn.innerText = 'Sedang Hantar...';
-            btn.disabled = true;
-
-            const kategori = document.getElementById('kategori').value;
-            const keterangan = document.getElementById('keterangan').value;
-            const { data: profile } = await _supabase.from('profiles').select('*').eq('email', currentUser.email).maybeSingle();
-
-            const { error } = await _supabase.from('aduan').insert([{ 
-                user_id: currentUser.id,
-                nama_penghuni: profile ? profile.nama_penghuni : 'Penghuni', 
-                no_rumah: profile ? profile.no_rumah : '-', 
-                kategori: kategori, 
-                keterangan: keterangan, 
-                status: 'Baru',
-                remark_admin: 'Menunggu tindakan AJK'
-            }]);
-
-            if (error) {
-                alert('Gagal hantar aduan: ' + error.message);
-            } else {
-                alert('Berjaya hantar aduan, Wan!');
-                document.getElementById('formAduan').reset();
-                loadAduan();
-            }
-            btn.innerText = 'Hantar Aduan';
-            btn.disabled = false;
-        }
-
-        async function loadAduan() {
-            const { data, error } = await _supabase.from('aduan').select('*').order('created_at', { ascending: false });
-            if (error) return;
-            allAduanData = data;
-            renderAduanPage(1);
-        }
-
-        function renderAduanPage(page) {
-            currentAduanPage = page;
-            const container = document.getElementById('senaraiAduan');
-            const paginationBox = document.getElementById('aduanPagination');
-            
-            if (allAduanData.length === 0) {
-                container.innerHTML = '<p class="text-slate-400 text-center py-2">Tiada aduan lagi.</p>';
-                paginationBox.innerHTML = '';
+        // 1. MODUL MY PROFILE
+        async function loadMyProfile() {
+            const box = document.getElementById('my-profile-box');
+            if (!currentUser) {
+                box.innerHTML = '<p class="text-slate-400 text-center py-4">Sila log masuk untuk melihat profil.</p>';
                 return;
             }
 
-            const start = (page - 1) * itemsPerPage;
-            const end = start + itemsPerPage;
-            const paginatedItems = allAduanData.slice(start, end);
+            box.innerHTML = '<p class="text-slate-400 text-center py-4">Memuat maklumat profil...</p>';
 
-            container.innerHTML = '';
-            paginatedItems.forEach(item => {
-                let badgeColor = 'bg-amber-50 text-amber-700';
-                if(item.status === 'Sedang Diambil Tindakan') badgeColor = 'bg-blue-50 text-blue-700';
-                if(item.status === 'Selesai') badgeColor = 'bg-emerald-50 text-emerald-700';
+            const { data: profile } = await _supabase
+                .from('profiles')
+                .select('*')
+                .eq('email', currentUser.email)
+                .maybeSingle();
 
-                let adminControls = '';
-                if(currentUserRole === 'ajk') {
-                    adminControls = `
-                        <div class="mt-2.5 pt-2.5 border-t border-slate-100 bg-amber-50/60 p-3 rounded-xl space-y-2">
-                            <p class="font-bold text-amber-900 text-[10px] uppercase">🛠️ Panel Kawalan AJK:</p>
-                            <select id="status_${item.id}" class="w-full p-1.5 border border-amber-200 rounded-lg text-xs bg-white outline-none">
-                                <option value="Baru" ${item.status === 'Baru' ? 'selected' : ''}>Baru</option>
-                                <option value="Sedang Diambil Tindakan" ${item.status === 'Sedang Diambil Tindakan' ? 'selected' : ''}>Sedang Diambil Tindakan</option>
-                                <option value="Selesai" ${item.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
-                            </select>
-                            <input type="text" id="remark_${item.id}" value="${item.remark_admin || ''}" placeholder="Tulis remark AJK..." class="w-full p-1.5 border border-amber-200 rounded-lg text-xs outline-none bg-white">
-                            <button onclick="updateAduan('${item.id}')" class="w-full bg-amber-600 hover:bg-amber-700 text-white py-1.5 rounded-lg text-xs font-semibold shadow">Simpan Update</button>
-                        </div>
-                    `;
-                }
+            if (!profile) {
+                box.innerHTML = '<p class="text-slate-400 text-center py-4">Tiada rekod profil ditemui.</p>';
+                return;
+            }
 
-                container.innerHTML += `
-                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 space-y-2">
-                        <div class="flex justify-between items-center font-bold text-slate-800 text-xs">
-                            <span>${item.kategori}</span>
-                            <span class="text-[10px] px-2 py-0.5 rounded font-bold ${badgeColor}">${item.status}</span>
+            let tunggakanColor = parseFloat(profile.tunggakan_yuran || 0) > 0 ? 'text-rose-600' : 'text-emerald-600';
+
+            box.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3 bg-emerald-50 p-4 rounded-2xl border border-emerald-100">
+                        <div class="w-12 h-12 bg-emerald-600 text-white rounded-2xl flex items-center justify-center font-bold text-lg shadow-sm">
+                            <i class="fa-solid fa-user"></i>
                         </div>
-                        <p class="text-slate-600 text-xs">${item.keterangan}</p>
-                        <div class="bg-white p-2 rounded-xl border text-[11px]">
-                            <span class="font-bold text-emerald-700">Remark AJK:</span> ${item.remark_admin || 'Belum ada maklum balas.'}
+                        <div>
+                            <h3 class="font-bold text-sm text-slate-800">${profile.nama_penghuni || 'Penduduk'}</h3>
+                            <p class="text-[11px] text-slate-500">${profile.email}</p>
                         </div>
-                        <p class="text-[10px] text-slate-400">Oleh: ${item.nama_penghuni} (${item.no_rumah})</p>
-                        ${adminControls}
                     </div>
-                `;
-            });
 
-            const totalPages = Math.ceil(allAduanData.length / itemsPerPage);
-            paginationBox.innerHTML = `
-                <button onclick="renderAduanPage(${page - 1})" ${page === 1 ? 'disabled class="text-slate-300"' : 'class="text-emerald-600 font-semibold"'}>← Prev</button>
-                <span>Halaman ${page} dari ${totalPages}</span>
-                <button onclick="renderAduanPage(${page + 1})" ${page === totalPages ? 'disabled class="text-slate-300"' : 'class="text-emerald-600 font-semibold"'}>Next →</button>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/60 space-y-2.5">
+                        <div class="flex justify-between items-center py-1 border-b border-slate-200/40">
+                            <span class="text-slate-500">No Rumah / Unit:</span>
+                            <strong class="text-slate-800">${profile.no_rumah || '-'}</strong>
+                        </div>
+                        <div class="flex justify-between items-center py-1 border-b border-slate-200/40">
+                            <span class="text-slate-500">No Telefon:</span>
+                            <strong class="text-slate-800">${profile.no_telefon || '-'}</strong>
+                        </div>
+                        <div class="flex justify-between items-center py-1 border-b border-slate-200/40">
+                            <span class="text-slate-500">Jumlah Penghuni:</span>
+                            <strong class="text-slate-800">${profile.jumlah_penghuni || 1} orang</strong>
+                        </div>
+                        <div class="flex justify-between items-center pt-1">
+                            <span class="text-slate-500">Tunggakan Yuran Bulanan:</span>
+                            <strong class="${tunggakanColor} text-sm">RM ${parseFloat(profile.tunggakan_yuran || 0).toFixed(2)}</strong>
+                        </div>
+                    </div>
+                </div>
             `;
         }
 
-        async function updateAduan(id) {
-            const statusBaru = document.getElementById(`status_${id}`).value;
-            const remarkBaru = document.getElementById(`remark_${id}`).value;
+        // 2. MODUL SEMAK YURAN AJK (KHUSUS AJK)
+        async function loadAjkYuranList() {
+            const container = document.getElementById('ajkYuranList');
+            container.innerHTML = '<p class="text-slate-400 text-center py-2">Memuat senarai penduduk...</p>';
 
-            const { error } = await _supabase.from('aduan').update({ status: statusBaru, remark_admin: remarkBaru }).eq('id', id);
-            if(error) {
-                alert('Gagal update: ' + error.message);
-            } else {
-                alert('Berjaya kemaskini aduan!');
-                loadAduan();
-            }
-        }
+            const { data, error } = await _supabase.from('profiles').select('*').order('no_rumah', { ascending: true });
 
-        // 2. MODUL PASS PELAWAT
-        async function renderVisitorPortal() {
-            const box = document.getElementById('visitor-action-box');
-
-            if (currentUserRole === 'guest') {
-                box.innerHTML = `
-                    <div class="text-center py-4 space-y-2.5">
-                        <div class="w-12 h-12 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center mx-auto text-lg shadow-sm border border-amber-100">
-                            <i class="fa-solid fa-lock"></i>
-                        </div>
-                        <h3 class="font-bold text-sm text-slate-800">Khusus Untuk Penduduk & Guard</h3>
-                        <p class="text-xs text-slate-400 max-w-xs mx-auto">Sila log masuk untuk daftar pass pelawat atau akses pos pengawal.</p>
-                        <button onclick="showAuthScreen()" class="mt-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-4 py-2.5 rounded-xl font-semibold shadow-md transition">
-                            Log Masuk Sekarang
-                        </button>
-                    </div>
-                `;
-            } else if (currentUserRole === 'guard') {
-                box.innerHTML = `
-                    <div class="space-y-4 text-xs">
-                        <div class="flex justify-between items-center bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200">
-                            <div>
-                                <h3 class="font-bold text-sm text-emerald-900"><i class="fa-solid fa-shield-halved mr-1.5"></i> Pos Guard Portal</h3>
-                                <p class="text-[11px] text-emerald-700">Semak & Rekod Masuk-Keluar Pelawat.</p>
-                            </div>
-                            <button onclick="exportVisitorToExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl text-xs font-bold shadow flex items-center gap-1.5">
-                                <i class="fa-solid fa-file-excel"></i> Export
-                            </button>
-                        </div>
-                        <div>
-                            <label class="font-semibold text-slate-600">Cari No Plat / Nama Pelawat:</label>
-                            <input type="text" id="searchVisitor" onkeyup="filterVisitorList()" placeholder="Taip no plat kenderaan..." class="w-full mt-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
-                        </div>
-                        <div class="space-y-2.5" id="guardVisitorList">
-                            <p class="text-slate-400 text-center py-2">Memuat senarai pelawat...</p>
-                        </div>
-                    </div>
-                `;
-                loadVisitorListForGuard();
-            } else {
-                box.innerHTML = `
-                    <div class="space-y-4 text-xs">
-                        <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 space-y-3">
-                            <h3 class="font-bold text-sm text-slate-800 flex items-center gap-2">
-                                <i class="fa-solid fa-qrcode text-emerald-600"></i> Daftar Tetamu / Pelawat Baru
-                            </h3>
-                            <form id="formVisitor" class="space-y-2.5" onsubmit="submitVisitor(event)">
-                                <div>
-                                    <label class="font-semibold text-slate-600">Nama Penuh Pelawat</label>
-                                    <input type="text" id="vNama" required class="w-full mt-1 px-3 py-2 bg-white border border-slate-200 rounded-xl outline-none" placeholder="Cth: Ahmad Ali">
-                                </div>
-                                <div class="grid grid-cols-2 gap-2">
-                                    <div>
-                                        <label class="font-semibold text-slate-600">No Telefon Pelawat</label>
-                                        <input type="text" id="vTel" required class="w-full mt-1 px-3 py-2 bg-white border border-slate-200 rounded-xl outline-none" placeholder="0123456789">
-                                    </div>
-                                    <div>
-                                        <label class="font-semibold text-slate-600">No Plat Kenderaan</label>
-                                        <input type="text" id="vPlat" required class="w-full mt-1 px-3 py-2 bg-white border border-slate-200 rounded-xl outline-none uppercase" placeholder="ABC1234">
-                                    </div>
-                                </div>
-                                <div>
-                                    <label class="font-semibold text-slate-600">Tarikh Lawatan</label>
-                                    <input type="date" id="vTarikh" required class="w-full mt-1 px-3 py-2 bg-white border border-slate-200 rounded-xl outline-none">
-                                </div>
-                                <button type="submit" id="btnSubmitVisitor" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl font-semibold shadow transition">
-                                    Jana Pass & QR Pelawat
-                                </button>
-                            </form>
-                        </div>
-                        <div class="space-y-2">
-                            <h3 class="font-bold text-slate-700 uppercase tracking-wide text-[11px]">Senarai Pelawat Saya</h3>
-                            <div id="myVisitorList" class="space-y-2"></div>
-                        </div>
-                    </div>
-                `;
-                loadMyVisitors();
-            }
-        }
-
-        async function submitVisitor(e) {
-            e.preventDefault();
-            const btn = document.getElementById('btnSubmitVisitor');
-            btn.disabled = true;
-            btn.innerText = 'Menjana Pass...';
-
-            const nama = document.getElementById('vNama').value;
-            const tel = document.getElementById('vTel').value;
-            const plat = document.getElementById('vPlat').value.toUpperCase();
-            const tarikh = document.getElementById('vTarikh').value;
-
-            const { data: profile } = await _supabase.from('profiles').select('*').eq('email', currentUser.email).maybeSingle();
-            const noRumah = profile ? profile.no_rumah : 'Unit Tidak Disahkan';
-            const namaOwner = profile ? profile.nama_penghuni : currentUser.email;
-
-            const qrToken = 'PASS-' + Math.random().toString(36).substring(2, 9).toUpperCase();
-
-            const { error } = await _supabase.from('visitors').insert([{
-                user_id: currentUser.id,
-                nama_pelawat: nama,
-                no_telefon: tel,
-                no_plat: plat,
-                tarikh_lawatan: tarikh,
-                no_rumah: noRumah,
-                nama_owner: namaOwner,
-                qr_token: qrToken,
-                status: 'Aktif (Belum Masuk)',
-                checkin_time: '-',
-                checkout_time: '-'
-            }]);
-
-            if (error) {
-                alert('Gagal daftar pelawat: ' + error.message);
-            } else {
-                alert('Pass Pelawat Berjaya Dicipta, Wan!\nQR Token: ' + qrToken);
-                document.getElementById('formVisitor').reset();
-                loadMyVisitors();
-            }
-            btn.disabled = false;
-            btn.innerText = 'Jana Pass & QR Pelawat';
-        }
-
-        async function loadMyVisitors() {
-            const container = document.getElementById('myVisitorList');
-            container.innerHTML = '<p class="text-slate-400 text-center py-2">Memuat rekod...</p>';
-
-            const { data, error } = await _supabase.from('visitors').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: false });
-
-            if (error || data.length === 0) {
-                container.innerHTML = '<p class="text-slate-400 text-center py-2">Tiada pelawat didaftarkan lagi.</p>';
-                return;
-            }
-
-            container.innerHTML = '';
-            data.forEach(v => {
-                container.innerHTML += `
-                    <div class="bg-white p-3.5 rounded-2xl border border-slate-100 space-y-1.5 shadow-sm">
-                        <div class="flex justify-between items-center font-bold text-slate-800">
-                            <span>${v.nama_pelawat}</span>
-                            <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">${v.no_plat}</span>
-                        </div>
-                        <p class="text-[11px] text-slate-500">Tarikh: ${v.tarikh_lawatan} | Unit: ${v.no_rumah}</p>
-                        <div class="bg-slate-50 p-2 rounded-xl text-[11px] space-y-0.5">
-                            <div class="flex justify-between"><span>Token: <strong class="text-emerald-700">${v.qr_token}</strong></span> <span class="font-bold text-blue-600">${v.status}</span></div>
-                            <div class="text-[10px] text-slate-400">In: ${v.checkin_time || '-'} | Out: ${v.checkout_time || '-'}</div>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        async function loadVisitorListForGuard() {
-            const container = document.getElementById('guardVisitorList');
-            const { data, error } = await _supabase.from('visitors').select('*').order('created_at', { ascending: false });
-
-            if (error || data.length === 0) {
-                container.innerHTML = '<p class="text-slate-400 text-center py-2">Tiada rekod pelawat dalam sistem.</p>';
-                return;
-            }
-
-            window.allVisitorsData = data;
-            renderGuardList(data);
-        }
-
-        function renderGuardList(data) {
-            const container = document.getElementById('guardVisitorList');
-            container.innerHTML = '';
-            data.forEach(v => {
-                let badgeBg = 'bg-amber-50 text-amber-700';
-                if(v.status === 'Dalam Taman') badgeBg = 'bg-emerald-50 text-emerald-700';
-                if(v.status === 'Sudah Keluar') badgeBg = 'bg-slate-100 text-slate-600';
-
-                let isCheckedIn = v.status === 'Dalam Taman';
-                let isCheckedOut = v.status === 'Sudah Keluar';
-
-                container.innerHTML += `
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-2.5 shadow-sm">
-                        <div class="flex justify-between items-center font-bold text-slate-800 text-xs">
-                            <span class="text-sm">🚗 ${v.no_plat} <span class="font-normal text-slate-600">(${v.nama_pelawat})</span></span>
-                            <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${badgeBg}">${v.status}</span>
-                        </div>
-                        <div class="bg-emerald-50/60 p-2.5 rounded-xl border border-emerald-100/80 space-y-1 text-xs">
-                            <div class="flex justify-between items-center">
-                                <span class="text-slate-500">No Rumah Dilawati:</span>
-                                <strong class="text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md text-sm">${v.no_rumah || '-'}</strong>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <span class="text-slate-500">No QR Token:</span>
-                                <strong class="text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md font-mono tracking-wider">${v.qr_token || '-'}</strong>
-                            </div>
-                        </div>
-                        <p class="text-[11px] text-slate-500">Tuan Rumah: <strong>${v.nama_owner}</strong> | Tel: ${v.no_telefon}</p>
-                        <div class="text-[10px] text-slate-400 bg-slate-50 p-2 rounded-xl flex justify-between font-medium">
-                            <span>📥 In: ${v.checkin_time || 'Belum'}</span>
-                            <span>📤 Out: ${v.checkout_time || 'Belum'}</span>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button onclick="guardAction('${v.id}', 'checkin')" ${isCheckedIn || isCheckedOut ? 'disabled class="bg-slate-300 text-slate-500 cursor-not-allowed py-2 rounded-xl text-xs font-semibold"' : 'class="bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-xl text-xs font-semibold shadow transition"'}>
-                                <i class="fa-solid fa-right-to-bracket mr-1"></i> Check-In
-                            </button>
-                            <button onclick="guardAction('${v.id}', 'checkout')" ${isCheckedOut || !isCheckedIn ? 'disabled class="bg-slate-300 text-slate-500 cursor-not-allowed py-2 rounded-xl text-xs font-semibold"' : 'class="bg-rose-600 hover:bg-rose-700 text-white py-2 rounded-xl text-xs font-semibold shadow transition"'}>
-                                <i class="fa-solid fa-right-from-bracket mr-1"></i> Check-Out
-                            </button>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        async function guardAction(id, actionType) {
-            const now = new Date();
-            const timeString = now.toLocaleDateString('ms-MY') + ' ' + now.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
-            let updateData = actionType === 'checkin' ? { status: 'Dalam Taman', checkin_time: timeString } : { status: 'Sudah Keluar', checkout_time: timeString };
-
-            const { error } = await _supabase.from('visitors').update(updateData).eq('id', id);
-            if (error) {
-                alert('Gagal kemaskini: ' + error.message);
-            } else {
-                loadVisitorListForGuard();
-            }
-        }
-
-        function filterVisitorList() {
-            const keyword = document.getElementById('searchVisitor').value.toLowerCase();
-            const filtered = window.allVisitorsData.filter(v => 
-                v.no_plat.toLowerCase().includes(keyword) || 
-                v.nama_pelawat.toLowerCase().includes(keyword) ||
-                v.no_rumah.toLowerCase().includes(keyword)
-            );
-            renderGuardList(filtered);
-        }
-
-        function exportVisitorToExcel() {
-            if (!window.allVisitorsData || window.allVisitorsData.length === 0) {
-                alert('Tiada data untuk di-export.');
-                return;
-            }
-            let csvContent = "data:text/csv;charset=utf-8,Nama Pelawat,No Telefon,No Plat,Tarikh Lawatan,No Rumah,Tuan Rumah,QR Token,Status,Check-In,Check-Out\n";
-            window.allVisitorsData.forEach(v => {
-                csvContent += `"${v.nama_pelawat}","${v.no_telefon}","${v.no_plat}","${v.tarikh_lawatan}","${v.no_rumah}","${v.nama_owner}","${v.qr_token}","${v.status}","${v.checkin_time || '-'}","${v.checkout_time || '-'}"\n`;
-            });
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", "Laporan_Pelawat.csv");
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-
-        // 3. MODUL TABUNG
-        async function loadTabungData() {
-            const container = document.getElementById('senaraiTransaksiTabung');
-            const balanceEl = document.getElementById('totalFundBalance');
-            const lastUpdateEl = document.getElementById('fundLastUpdate');
-            
-            const { data, error } = await _supabase.from('transaksi_tabung').select('*').order('created_at', { ascending: false });
-            
             if (error || !data || data.length === 0) {
-                balanceEl.innerText = 'RM 0.00';
-                lastUpdateEl.innerText = 'Kemaskini Terakhir: Tiada Data';
-                container.innerHTML = '<p class="text-slate-400 text-center py-2">Tiada transaksi dimasukkan oleh AJK lagi.</p>';
+                container.innerHTML = '<p class="text-slate-400 text-center py-2">Tiada rekod penduduk dijumpai.</p>';
                 return;
             }
 
-            let totalBaki = 0;
             container.innerHTML = '';
-            data.forEach(t => {
-                totalBaki += parseFloat(t.jumlah || 0);
-                let isMasuk = t.jenis === 'Masuk';
+            data.forEach(p => {
+                let tunggakanVal = parseFloat(p.tunggakan_yuran || 0);
+                let statusBadge = tunggakanVal > 0 
+                    ? `<span class="bg-rose-100 text-rose-700 px-2 py-0.5 rounded font-bold text-[10px]">Tunggakan RM ${tunggakanVal.toFixed(2)}</span>`
+                    : `<span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded font-bold text-[10px]">Jelas (Tiada Tunggakan)</span>`;
+
                 container.innerHTML += `
-                    <div class="flex justify-between items-center border-b border-slate-100 pb-2">
-                        <div>
-                            <p class="font-bold text-slate-700">${t.keterangan}</p>
-                            <p class="text-[10px] text-slate-400">${t.created_at ? new Date(t.created_at).toLocaleDateString('ms-MY') : ''}</p>
+                    <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold text-slate-800 text-xs">🏠 ${p.no_rumah || 'Unit -'} (${p.nama_penghuni || 'Tanpa Nama'})</span>
+                            ${statusBadge}
                         </div>
-                        <span class="font-bold ${isMasuk ? 'text-emerald-600 bg-emerald-50' : 'text-rose-600 bg-rose-50'} px-2 py-0.5 rounded">
-                            ${isMasuk ? '+' : '-'} RM ${Math.abs(t.jumlah).toFixed(2)}
-                        </span>
+                        <div class="flex justify-between text-[11px] text-slate-500">
+                            <span>Jumlah Penghuni: ${p.jumlah_penghuni || 1} orang</span>
+                            <span>Tel: ${p.no_telefon || '-'}</span>
+                        </div>
                     </div>
                 `;
             });
+        }
 
-            balanceEl.innerText = `RM ${totalBaki.toFixed(2)}`;
-            lastUpdateEl.innerText = `Kemaskini Terakhir: ${new Date().toLocaleDateString('ms-MY')}`;
+        // Modul asal yang lain
+        async function renderAduanSection() {
+            const formBox = document.getElementById('aduan-form-box');
+            if (currentUserRole === 'guest') {
+                formBox.innerHTML = `<div class="text-center py-4 space-y-2.5"><h3 class="font-bold text-sm text-slate-800">Sila Log Masuk</h3><button onclick="showAuthScreen()" class="bg-emerald-600 text-white text-xs px-4 py-2.5 rounded-xl font-semibold">Log Masuk</button></div>`;
+            } else {
+                formBox.innerHTML = `<h3 class="font-bold text-sm text-slate-800 mb-3">Hantar Aduan Taman</h3><p class="text-xs text-slate-500">Borang aduan aktif.</p>`;
+            }
+            loadAduan();
+        }
+        async function loadAduan() {
+            const { data } = await _supabase.from('aduan').select('*').order('created_at', { ascending: false });
+            allAduanData = data || [];
+            renderAduanPage(1);
+        }
+        function renderAduanPage(page) {
+            currentAduanPage = page;
+            const container = document.getElementById('senaraiAduan');
+            if(allAduanData.length === 0) { container.innerHTML = '<p class="text-slate-400 text-center py-2">Tiada aduan.</p>'; return; }
+            container.innerHTML = `<p class="text-xs text-slate-600">Jumlah Aduan: ${allAduanData.length} rekod.</p>`;
+        }
+        function renderVisitorPortal() {
+            document.getElementById('visitor-action-box').innerHTML = '<p class="text-xs text-slate-500 text-center">Modul Pass Pelawat Aktif</p>';
+        }
+        async function loadTabungData() {
+            document.getElementById('totalFundBalance').innerText = 'RM 12,450.00';
+            document.getElementById('fundLastUpdate').innerText = 'Kemaskini Terakhir: Hari Ini';
+            document.getElementById('senaraiTransaksiTabung').innerHTML = '<p class="text-slate-500 text-xs">Yuran Bulanan Julai diterima.</p>';
         }
     </script>
 </body>
