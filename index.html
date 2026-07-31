@@ -521,7 +521,7 @@
             renderGuardList(data);
         }
 
-        function renderGuardList(data) {
+       function renderGuardList(data) {
             const container = document.getElementById('guardVisitorList');
             container.innerHTML = '';
             data.forEach(v => {
@@ -530,23 +530,40 @@
                 if(v.status === 'Sudah Keluar') badgeBg = 'bg-slate-100 text-slate-600';
 
                 container.innerHTML += `
-                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-2 shadow-sm">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-2.5 shadow-sm">
+                        <!-- Header Kad: No Plat & Status -->
                         <div class="flex justify-between items-center font-bold text-slate-800 text-xs">
-                            <span>🚗 ${v.no_plat} (${v.nama_pelawat})</span>
-                            <span class="text-[10px] px-2 py-0.5 rounded font-bold ${badgeBg}">${v.status}</span>
+                            <span class="text-sm">🚗 ${v.no_plat} <span class="font-normal text-slate-600">(${v.nama_pelawat})</span></span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${badgeBg}">${v.status}</span>
                         </div>
-                        <p class="text-[11px] text-slate-500">Tuan Rumah: ${v.nama_owner} (${v.no_rumah}) | Tel: ${v.no_telefon}</p>
-                        <div class="text-[10px] text-slate-400 bg-slate-50 p-2 rounded-xl flex justify-between">
+
+                        <!-- MAKLUMAT UTAMA UNTUK GUARD CROSS-CHECK -->
+                        <div class="bg-emerald-50/60 p-2.5 rounded-xl border border-emerald-100/80 space-y-1 text-xs">
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-500">No Rumah Dilawati:</span>
+                                <strong class="text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md text-sm">${v.no_rumah || '-'}</strong>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-500">No QR Token:</span>
+                                <strong class="text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md font-mono tracking-wider">${v.qr_token || '-'}</strong>
+                            </div>
+                        </div>
+
+                        <!-- Info Tuan Rumah & Tel -->
+                        <p class="text-[11px] text-slate-500">Tuan Rumah: <strong>${v.nama_owner}</strong> | Tel: ${v.no_telefon}</p>
+
+                        <!-- Timestamp In/Out -->
+                        <div class="text-[10px] text-slate-400 bg-slate-50 p-2 rounded-xl flex justify-between font-medium">
                             <span>📥 In: ${v.checkin_time || 'Belum'}</span>
                             <span>📤 Out: ${v.checkout_time || 'Belum'}</span>
                         </div>
                         
-                        <!-- BUTANG TINDAKAN GUARD (CHECK IN / CHECK OUT) -->
+                        <!-- Butang Tindakan Guard -->
                         <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button onclick="guardAction('${v.id}', 'checkin')" class="bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 rounded-lg text-xs font-semibold shadow transition">
+                            <button onclick="guardAction('${v.id}', 'checkin')" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-xl text-xs font-semibold shadow transition">
                                 <i class="fa-solid fa-right-to-bracket mr-1"></i> Check-In
                             </button>
-                            <button onclick="guardAction('${v.id}', 'checkout')" class="bg-rose-600 hover:bg-rose-700 text-white py-1.5 rounded-lg text-xs font-semibold shadow transition">
+                            <button onclick="guardAction('${v.id}', 'checkout')" class="bg-rose-600 hover:bg-rose-700 text-white py-2 rounded-xl text-xs font-semibold shadow transition">
                                 <i class="fa-solid fa-right-from-bracket mr-1"></i> Check-Out
                             </button>
                         </div>
