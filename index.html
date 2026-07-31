@@ -54,45 +54,45 @@
                 <div class="bg-emerald-50 text-emerald-600 w-14 h-14 rounded-2xl flex items-center justify-center mx-auto text-2xl shadow-sm border border-emerald-100/60 mb-3">
                     <i class="fa-solid fa-shield-halved"></i>
                 </div>
-                <h2 id="auth-title" class="font-bold text-xl text-slate-800 tracking-tight" data-i18n="login_title">Log Masuk Penduduk</h2>
+                <h2 id="auth-title" class="font-bold text-xl text-slate-800 tracking-tight" data-i18n="login_title">Log Masuk Penduduk / Guard</h2>
                 <p class="text-xs text-slate-400" data-i18n="login_subtitle">Akses eksklusif komuniti taman dalam hujung jari.</p>
             </div>
 
             <form id="formAuth" class="space-y-3.5">
                 <div id="extra-register-fields" class="space-y-3.5 hidden">
                     <div>
-                        <label class="text-xs font-semibold text-slate-600" data-i18n="lbl_name">Nama Penuh</label>
+                        <label class="text-xs font-semibold text-slate-600">Nama Penuh</label>
                         <input type="text" id="regNama" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500 transition" placeholder="Cth: Wan">
                     </div>
                     <div>
-                        <label class="text-xs font-semibold text-slate-600" data-i18n="lbl_house">No Rumah / Unit</label>
+                        <label class="text-xs font-semibold text-slate-600">No Rumah / Unit</label>
                         <input type="text" id="regNoRumah" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500 transition" placeholder="Cth: No 12, Jln Mawar">
                     </div>
                     <div>
-                        <label class="text-xs font-semibold text-slate-600" data-i18n="lbl_phone">No Telefon</label>
+                        <label class="text-xs font-semibold text-slate-600">No Telefon</label>
                         <input type="text" id="regNoTel" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500 transition" placeholder="Cth: 0123456789">
                     </div>
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-slate-600" data-i18n="lbl_email">E-mel</label>
+                    <label class="text-xs font-semibold text-slate-600">E-mel</label>
                     <input type="email" id="authEmail" required class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500 transition" placeholder="nama@email.com">
                 </div>
                 <div>
-                    <label class="text-xs font-semibold text-slate-600" data-i18n="lbl_password">Kata Laluan (Password)</label>
+                    <label class="text-xs font-semibold text-slate-600">Kata Laluan (Password)</label>
                     <input type="password" id="authPassword" required class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:bg-white focus:ring-2 focus:ring-emerald-500 transition" placeholder="••••••••">
                 </div>
 
-                <button type="submit" id="btnAuthSubmit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-semibold text-sm shadow-md shadow-emerald-600/20 transition active:scale-[0.98]" data-i18n="btn_login_action">
+                <button type="submit" id="btnAuthSubmit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-semibold text-sm shadow-md transition">
                     Log Masuk
                 </button>
             </form>
 
             <div class="text-center pt-2 space-y-2.5 border-t border-slate-100">
-                <button type="button" onclick="toggleAuthMode()" id="toggleAuthText" class="block w-full text-xs text-emerald-600 font-semibold hover:underline" data-i18n="link_to_register">
+                <button type="button" onclick="toggleAuthMode()" id="toggleAuthText" class="block w-full text-xs text-emerald-600 font-semibold hover:underline">
                     Belum ada akaun? Daftar Penduduk Baru
                 </button>
-                <button type="button" onclick="enterGuestMode()" class="block w-full text-xs text-slate-400 font-medium hover:text-slate-600" data-i18n="link_back_guest">
+                <button type="button" onclick="enterGuestMode()" class="block w-full text-xs text-slate-400 font-medium hover:text-slate-600">
                     ← Kembali ke Mod Pelawat (Guest)
                 </button>
             </div>
@@ -110,55 +110,39 @@
                     <i class="fa-solid fa-bullhorn text-lg"></i>
                 </div>
                 <div class="relative z-10">
-                    <span class="text-[10px] bg-amber-700/50 text-amber-100 font-bold px-2 py-0.5 rounded-full uppercase tracking-wider" data-i18n="badge_announcement">Pengumuman</span>
-                    <h2 class="font-bold text-sm mt-1" data-i18n="announcement_title">Gotong-Royong Perdana</h2>
-                    <p class="text-xs text-amber-100 mt-0.5" data-i18n="announcement_desc">Ahad ni pukul 8.00 pagi di Padang Utama.</p>
+                    <span class="text-[10px] bg-amber-700/50 text-amber-100 font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Pengumuman</span>
+                    <h2 class="font-bold text-sm mt-1">Gotong-Royong Perdana</h2>
+                    <p class="text-xs text-amber-100 mt-0.5">Ahad ni pukul 8.00 pagi di Padang Utama.</p>
                 </div>
             </div>
 
             <!-- MENU GRID UTAMA -->
             <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-100/80">
-                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-1 mb-2.5" data-i18n="menu_header">Menu Utama Portal</p>
+                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-1 mb-2.5">Menu Utama Portal</p>
                 <div class="grid grid-cols-4 gap-2">
                     <button onclick="switchSubMenu('sub-aduan')" class="group flex flex-col items-center p-2 rounded-xl hover:bg-slate-50 transition">
                         <div class="w-10 h-10 bg-rose-50 group-hover:bg-rose-100 text-rose-500 rounded-2xl flex items-center justify-center mb-1 shadow-sm transition">
                             <i class="fa-solid fa-triangle-exclamation text-xs"></i>
                         </div>
-                        <span class="text-[10px] font-semibold text-slate-600" data-i18n="menu_aduan">Aduan</span>
+                        <span class="text-[10px] font-semibold text-slate-600">Aduan</span>
                     </button>
                     <button onclick="switchSubMenu('sub-visitor')" class="group flex flex-col items-center p-2 rounded-xl hover:bg-slate-50 transition">
                         <div class="w-10 h-10 bg-emerald-50 group-hover:bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-1 shadow-sm transition">
                             <i class="fa-solid fa-qrcode text-xs"></i>
                         </div>
-                        <span class="text-[10px] font-semibold text-slate-600" data-i18n="menu_visitor">Pass Pelawat</span>
+                        <span class="text-[10px] font-semibold text-slate-600">Pass Pelawat</span>
                     </button>
                     <button onclick="switchSubMenu('sub-tabung')" class="group flex flex-col items-center p-2 rounded-xl hover:bg-slate-50 transition">
                         <div class="w-10 h-10 bg-teal-50 group-hover:bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center mb-1 shadow-sm transition">
                             <i class="fa-solid fa-wallet text-xs"></i>
                         </div>
-                        <span class="text-[10px] font-semibold text-slate-600" data-i18n="menu_tabung">Tabung</span>
+                        <span class="text-[10px] font-semibold text-slate-600">Tabung</span>
                     </button>
                     <button onclick="switchSubMenu('sub-sumbangan')" class="group flex flex-col items-center p-2 rounded-xl hover:bg-slate-50 transition">
                         <div class="w-10 h-10 bg-amber-50 group-hover:bg-amber-100 text-amber-500 rounded-2xl flex items-center justify-center mb-1 shadow-sm transition">
                             <i class="fa-solid fa-hand-holding-dollar text-xs"></i>
                         </div>
-                        <span class="text-[10px] font-semibold text-slate-600" data-i18n="menu_sumbang">Sumbang</span>
-                    </button>
-                    <button onclick="switchSubMenu('sub-direktori')" class="group flex items-center p-2 bg-slate-50 hover:bg-blue-50 rounded-xl transition col-span-2 space-x-2 border border-slate-100">
-                        <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-store text-xs"></i>
-                        </div>
-                        <div class="text-left leading-tight">
-                            <span class="text-[10px] font-bold text-slate-700 block" data-i18n="menu_direktori">Direktori Bisnes</span>
-                        </div>
-                    </button>
-                    <button onclick="switchSubMenu('sub-emall')" class="group flex items-center p-2 bg-slate-50 hover:bg-indigo-50 rounded-xl transition col-span-2 space-x-2 border border-slate-100">
-                        <div class="w-8 h-8 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-bag-shopping text-xs"></i>
-                        </div>
-                        <div class="text-left leading-tight">
-                            <span class="text-[10px] font-bold text-slate-700 block" data-i18n="menu_emall">E-Mall Komuniti</span>
-                        </div>
+                        <span class="text-[10px] font-semibold text-slate-600">Sumbang</span>
                     </button>
                 </div>
             </div>
@@ -170,50 +154,29 @@
                 <div id="sub-aduan" class="submenu-panel space-y-3">
                     <div id="aduan-form-box" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80"></div>
                     <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-3">
-                        <div class="flex justify-between items-center">
-                            <h3 class="font-bold text-xs text-slate-700 uppercase tracking-wide" data-i18n="aduan_list_title">Status & Aduan Terkini</h3>
-                            <button onclick="loadAduan()" class="text-[11px] text-emerald-600 font-semibold hover:underline">Refresh</button>
-                        </div>
+                        <h3 class="font-bold text-xs text-slate-700 uppercase tracking-wide">Status & Aduan Terkini</h3>
                         <div id="senaraiAduan" class="space-y-2 text-xs"></div>
                     </div>
                 </div>
 
                 <!-- 2. MODUL PASS PELAWAT / GUARD PORTAL -->
                 <div id="sub-visitor" class="submenu-panel space-y-3 hidden">
-                    <div id="visitor-action-box" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80">
-                        <!-- Paparan berbeza ikut role: Owner (Daftar & QR) vs Guard (Semakan & Export Excel) -->
-                    </div>
+                    <div id="visitor-action-box" class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80"></div>
                 </div>
 
-                <!-- 3. MODUL TABUNG & YURAN -->
+                <!-- 3. MODUL TABUNG -->
                 <div id="sub-tabung" class="submenu-panel space-y-3 hidden">
-                    <div class="bg-gradient-to-br from-emerald-600 to-emerald-800 text-white p-6 rounded-3xl shadow-lg text-center space-y-1.5 relative overflow-hidden">
-                        <p class="text-xs text-emerald-100 font-medium tracking-wide" data-i18n="fund_balance_title">Baki Semasa Tabung Kejiranan</p>
-                        <h2 class="text-3xl font-extrabold tracking-tight">RM 12,450.00</h2>
+                    <div class="bg-gradient-to-br from-emerald-600 to-emerald-800 text-white p-6 rounded-3xl shadow-lg text-center space-y-1.5">
+                        <p class="text-xs text-emerald-100 font-medium">Baki Semasa Tabung Kejiranan</p>
+                        <h2 class="text-3xl font-extrabold">RM 12,450.00</h2>
                     </div>
                 </div>
 
                 <!-- 4. MODUL SUMBANGAN -->
                 <div id="sub-sumbangan" class="submenu-panel space-y-3 hidden">
                     <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-3.5 text-xs">
-                        <h3 class="font-bold text-sm text-slate-800" data-i18n="donate_heading">Sumbangan & Infaq Kejiranan</h3>
+                        <h3 class="font-bold text-sm text-slate-800">Sumbangan & Infaq Kejiranan</h3>
                         <p class="text-[11px] text-slate-400">Maybank: 5123 4567 8901 (Persatuan Penduduk)</p>
-                    </div>
-                </div>
-
-                <!-- 5. MODUL DIREKTORI -->
-                <div id="sub-direktori" class="submenu-panel space-y-3 hidden">
-                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-3 text-xs">
-                        <h3 class="font-bold text-sm text-slate-800">Direktori Bisnes Penduduk</h3>
-                        <p class="text-slate-500">Kak Siti Nasi Lemak (No 14) - 012-3456789</p>
-                    </div>
-                </div>
-
-                <!-- 6. MODUL E-MALL -->
-                <div id="sub-emall" class="submenu-panel space-y-3 hidden">
-                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100/80 space-y-3 text-xs">
-                        <h3 class="font-bold text-sm text-slate-800">E-Mall Komuniti</h3>
-                        <p class="text-slate-500">Basikal Budak Terpakai - RM 50</p>
                     </div>
                 </div>
 
@@ -223,7 +186,7 @@
 
     </main>
 
-    <!-- SCRIPT SISTEM & VISITOR PASS -->
+    <!-- SCRIPT SISTEM -->
     <script>
         const SUPABASE_URL = 'https://garktzkiarzjdqlbyybh.supabase.co';
         const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdhcmt0emtpYXJ6amRxbGJ5eWJoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzMDcxODgsImV4cCI6MjEwMDg4MzE4OH0.8MP7tKK5FXIP9FRekxkgF6uXATQuZaxaK9f_eZ7QMJI';
@@ -232,81 +195,7 @@
 
         let isRegisterMode = false;
         let currentUser = null;
-        let currentUserRole = 'guest'; // 'guest', 'penduduk', 'guard', 'ajk'
-        let currentLang = 'ms';
-
-        const translations = {
-            ms: {
-                app_title: "Taman Kejiranan Kita",
-                btn_login: "Log Masuk",
-                login_title: "Log Masuk Penduduk / Guard",
-                login_subtitle: "Akses eksklusif komuniti taman dalam hujung jari.",
-                lbl_name: "Nama Penuh",
-                lbl_house: "No Rumah / Unit",
-                lbl_phone: "No Telefon",
-                lbl_email: "E-mel",
-                lbl_password: "Kata Laluan (Password)",
-                btn_login_action: "Log Masuk",
-                link_to_register: "Belum ada akaun? Daftar Penduduk Baru",
-                link_back_guest: "← Kembali ke Mod Pelawat (Guest)",
-                badge_announcement: "Pengumuman",
-                announcement_title: "Gotong-Royong Perdana",
-                announcement_desc: "Ahad ni pukul 8.00 pagi di Padang Utama.",
-                menu_header: "Menu Utama Portal",
-                menu_aduan: "Aduan",
-                menu_visitor: "Pass Pelawat",
-                menu_tabung: "Tabung",
-                menu_sumbang: "Sumbang",
-                menu_direktori: "Direktori",
-                menu_emall: "E-Mall",
-                aduan_list_title: "Status & Aduan Terkini",
-                fund_balance_title: "Baki Semasa Tabung Kejiranan",
-                donate_heading: "Sumbangan & Infaq Kejiranan"
-            },
-            en: {
-                app_title: "Our Neighborhood",
-                btn_login: "Login",
-                login_title: "Resident / Guard Login",
-                login_subtitle: "Exclusive community access at your fingertips.",
-                lbl_name: "Full Name",
-                lbl_house: "House / Unit No",
-                lbl_phone: "Phone Number",
-                lbl_email: "Email",
-                lbl_password: "Password",
-                btn_login_action: "Login",
-                link_to_register: "Don't have an account? Register Here",
-                link_back_guest: "← Back to Guest Mode",
-                badge_announcement: "Announcement",
-                announcement_title: "Perdana Gotong-Royong",
-                announcement_desc: "This Sunday at 8:00 AM at Main Field.",
-                menu_header: "Portal Main Menu",
-                menu_aduan: "Complaints",
-                menu_visitor: "Visitor Pass",
-                menu_tabung: "Funds",
-                menu_sumbang: "Donate",
-                menu_direktori: "Directory",
-                menu_emall: "E-Mall",
-                aduan_list_title: "Latest Complaints & Status",
-                fund_balance_title: "Current Fund Balance",
-                donate_heading: "Neighborhood Donations"
-            }
-        };
-
-        function toggleLanguage() {
-            currentLang = currentLang === 'ms' ? 'en' : 'ms';
-            document.getElementById('btnLang').innerText = currentLang === 'ms' ? 'EN' : 'BM';
-            applyTranslations();
-        }
-
-        function applyTranslations() {
-            const elements = document.querySelectorAll('[data-i18n]');
-            elements.forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[currentLang][key]) {
-                    el.innerText = translations[currentLang][key];
-                }
-            });
-        }
+        let currentUserRole = 'guest';
 
         document.addEventListener("DOMContentLoaded", async () => {
             const { data: { session } } = await _supabase.auth.getSession();
@@ -456,7 +345,6 @@
             }
         }
 
-        // RENDER PORTAL PELAWAT (IKUT ROLE: GUEST, PENDUDUK, ATAU GUARD)
         async function renderVisitorPortal() {
             const box = document.getElementById('visitor-action-box');
 
@@ -467,39 +355,39 @@
                             <i class="fa-solid fa-lock"></i>
                         </div>
                         <h3 class="font-bold text-sm text-slate-800">Khusus Untuk Penduduk & Guard</h3>
-                        <p class="text-xs text-slate-400 max-w-xs mx-auto">Sila log masuk untuk daftar pass pelawat atau akses sistem pos pengawal.</p>
+                        <p class="text-xs text-slate-400 max-w-xs mx-auto">Sila log masuk untuk daftar pass pelawat atau akses pos pengawal.</p>
                         <button onclick="showAuthScreen()" class="mt-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs px-4 py-2.5 rounded-xl font-semibold shadow-md transition">
                             Log Masuk Sekarang
                         </button>
                     </div>
                 `;
             } else if (currentUserRole === 'guard') {
-                // PORTAL GUARD: Hanya BOLEH READ & EXPORT EXCEL
+                // PORTAL GUARD: SEMAKAN, CHECK-IN/OUT BUTTON & EXPORT EXCEL
                 box.innerHTML = `
                     <div class="space-y-4 text-xs">
                         <div class="flex justify-between items-center bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200">
                             <div>
-                                <h3 class="font-bold text-sm text-emerald-900"><i class="fa-solid fa-shield-halved mr-1.5"></i> Pos Guard Portal (Semakan Sahaja)</h3>
-                                <p class="text-[11px] text-emerald-700">Semak senarai pelawat berdaftar & eksport rekod harian.</p>
+                                <h3 class="font-bold text-sm text-emerald-900"><i class="fa-solid fa-shield-halved mr-1.5"></i> Pos Guard Portal</h3>
+                                <p class="text-[11px] text-emerald-700">Scan / Semak & Rekod Masuk-Keluar Pelawat.</p>
                             </div>
-                            <button onclick="exportVisitorToExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold shadow transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-file-excel"></i> Export Excel
+                            <button onclick="exportVisitorToExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-xl text-xs font-bold shadow transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-excel"></i> Export
                             </button>
                         </div>
                         
                         <div>
                             <label class="font-semibold text-slate-600">Cari No Plat / Nama Pelawat:</label>
-                            <input type="text" id="searchVisitor" onkeyup="filterVisitorList()" placeholder="Taip no plat kenderaan..." class="w-full mt-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
+                            <input type="text" id="searchVisitor" onkeyup="filterVisitorList()" placeholder="Taip no plat kenderaan / nama..." class="w-full mt-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl outline-none">
                         </div>
 
-                        <div class="space-y-2" id="guardVisitorList">
+                        <div class="space-y-2.5" id="guardVisitorList">
                             <p class="text-slate-400 text-center py-2">Memuat senarai pelawat...</p>
                         </div>
                     </div>
                 `;
                 loadVisitorListForGuard();
             } else {
-                // PORTAL PENDUDUK / AJK: Boleh daftar pelawat & jana QR Code
+                // PORTAL PENDUDUK: DAFTAR & QR
                 box.innerHTML = `
                     <div class="space-y-4 text-xs">
                         <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 space-y-3">
@@ -552,12 +440,10 @@
             const plat = document.getElementById('vPlat').value.toUpperCase();
             const tarikh = document.getElementById('vTarikh').value;
 
-            // Ambil info profil rumah pengirim
             const { data: profile } = await _supabase.from('profiles').select('*').eq('email', currentUser.email).maybeSingle();
             const noRumah = profile ? profile.no_rumah : 'Unit Tidak Disahkan';
             const namaOwner = profile ? profile.nama_penghuni : currentUser.email;
 
-            // Generate unik QR token
             const qrToken = 'PASS-' + Math.random().toString(36).substring(2, 9).toUpperCase();
 
             const { error } = await _supabase.from('visitors').insert([{
@@ -569,7 +455,9 @@
                 no_rumah: noRumah,
                 nama_owner: namaOwner,
                 qr_token: qrToken,
-                status: 'Aktif (Belum Masuk)'
+                status: 'Aktif (Belum Masuk)',
+                checkin_time: '-',
+                checkout_time: '-'
             }]);
 
             if (error) {
@@ -606,17 +494,17 @@
                             <span>${v.nama_pelawat}</span>
                             <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">${v.no_plat}</span>
                         </div>
-                        <p class="text-[11px] text-slate-500">Tarikh: ${v.tarikh_lawatan} | Tel: ${v.no_telefon}</p>
-                        <div class="bg-slate-50 p-2 rounded-xl flex justify-between items-center text-[11px]">
-                            <span>🔑 QR Code: <strong class="text-emerald-700">${v.qr_token}</strong></span>
-                            <span class="font-bold text-blue-600">${v.status}</span>
+                        <p class="text-[11px] text-slate-500">Tarikh: ${v.tarikh_lawatan} | Unit: ${v.no_rumah}</p>
+                        <div class="bg-slate-50 p-2 rounded-xl text-[11px] space-y-0.5">
+                            <div class="flex justify-between"><span>Token: <strong class="text-emerald-700">${v.qr_token}</strong></span> <span class="font-bold text-blue-600">${v.status}</span></div>
+                            <div class="text-[10px] text-slate-400">In: ${v.checkin_time || '-'} | Out: ${v.checkout_time || '-'}</div>
                         </div>
                     </div>
                 `;
             });
         }
 
-        // FUNGSI UNTUK GUARD: BACA DATABASE
+        // GUARD: LOAD SENARAI PELAWAT
         async function loadVisitorListForGuard() {
             const container = document.getElementById('guardVisitorList');
             const { data, error } = await _supabase
@@ -629,7 +517,7 @@
                 return;
             }
 
-            window.allVisitorsData = data; // Simpan untuk fungsi export
+            window.allVisitorsData = data;
             renderGuardList(data);
         }
 
@@ -637,17 +525,59 @@
             const container = document.getElementById('guardVisitorList');
             container.innerHTML = '';
             data.forEach(v => {
+                let badgeBg = 'bg-amber-50 text-amber-700';
+                if(v.status === 'Dalam Taman') badgeBg = 'bg-emerald-50 text-emerald-700';
+                if(v.status === 'Sudah Keluar') badgeBg = 'bg-slate-100 text-slate-600';
+
                 container.innerHTML += `
-                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-1 shadow-sm">
+                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200 space-y-2 shadow-sm">
                         <div class="flex justify-between items-center font-bold text-slate-800 text-xs">
                             <span>🚗 ${v.no_plat} (${v.nama_pelawat})</span>
-                            <span class="text-[10px] bg-blue-50 text-blue-700 px-2 py-0.5 rounded">${v.no_rumah}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded font-bold ${badgeBg}">${v.status}</span>
                         </div>
-                        <p class="text-[11px] text-slate-500">Tuan Rumah: ${v.nama_owner} | Tel: ${v.no_telefon}</p>
-                        <p class="text-[10px] text-slate-400">Tarikh: ${v.tarikh_lawatan} | Token: ${v.qr_token}</p>
+                        <p class="text-[11px] text-slate-500">Tuan Rumah: ${v.nama_owner} (${v.no_rumah}) | Tel: ${v.no_telefon}</p>
+                        <div class="text-[10px] text-slate-400 bg-slate-50 p-2 rounded-xl flex justify-between">
+                            <span>📥 In: ${v.checkin_time || 'Belum'}</span>
+                            <span>📤 Out: ${v.checkout_time || 'Belum'}</span>
+                        </div>
+                        
+                        <!-- BUTANG TINDAKAN GUARD (CHECK IN / CHECK OUT) -->
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <button onclick="guardAction('${v.id}', 'checkin')" class="bg-emerald-600 hover:bg-emerald-700 text-white py-1.5 rounded-lg text-xs font-semibold shadow transition">
+                                <i class="fa-solid fa-right-to-bracket mr-1"></i> Check-In
+                            </button>
+                            <button onclick="guardAction('${v.id}', 'checkout')" class="bg-rose-600 hover:bg-rose-700 text-white py-1.5 rounded-lg text-xs font-semibold shadow transition">
+                                <i class="fa-solid fa-right-from-bracket mr-1"></i> Check-Out
+                            </button>
+                        </div>
                     </div>
                 `;
             });
+        }
+
+        // FUNGSI GUARD TEKAN CHECK-IN / CHECK-OUT
+        async function guardAction(id, actionType) {
+            const now = new Date();
+            const timeString = now.toLocaleDateString('ms-MY') + ' ' + now.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
+
+            let updateData = {};
+            if (actionType === 'checkin') {
+                updateData = { status: 'Dalam Taman', checkin_time: timeString };
+            } else {
+                updateData = { status: 'Sudah Keluar', checkout_time: timeString };
+            }
+
+            const { error } = await _supabase
+                .from('visitors')
+                .update(updateData)
+                .eq('id', id);
+
+            if (error) {
+                alert('Gagal kemaskini: ' + error.message);
+            } else {
+                alert(`Berjaya rekod ${actionType === 'checkin' ? 'Check-In' : 'Check-Out'} pada ${timeString}`);
+                loadVisitorListForGuard();
+            }
         }
 
         function filterVisitorList() {
@@ -660,38 +590,27 @@
             renderGuardList(filtered);
         }
 
-        // FUNGSI GUARD EXPORT KE EXCEL (CSV)
         function exportVisitorToExcel() {
             if (!window.allVisitorsData || window.allVisitorsData.length === 0) {
                 alert('Tiada data untuk di-export.');
                 return;
             }
 
-            let csvContent = "data:text/csv;charset=utf-8,Nama Pelawat,No Telefon,No Plat,Tarikh Lawatan,No Rumah,Tuan Rumah,QR Token,Status\n";
+            let csvContent = "data:text/csv;charset=utf-8,Nama Pelawat,No Telefon,No Plat,Tarikh Lawatan,No Rumah,Tuan Rumah,QR Token,Status,Check-In,Check-Out\n";
             window.allVisitorsData.forEach(v => {
-                csvContent += `"${v.nama_pelawat}","${v.no_telefon}","${v.no_plat}","${v.tarikh_lawatan}","${v.no_rumah}","${v.nama_owner}","${v.qr_token}","${v.status}"\n`;
+                csvContent += `"${v.nama_pelawat}","${v.no_telefon}","${v.no_plat}","${v.tarikh_lawatan}","${v.no_rumah}","${v.nama_owner}","${v.qr_token}","${v.status}","${v.checkin_time || '-'}","${v.checkout_time || '-'}"\n`;
             });
 
             const encodedUri = encodeURI(csvContent);
             const link = document.createElement("a");
             link.setAttribute("href", encodedUri);
-            link.setAttribute("download", "Laporan_Pelawat_Taman.csv");
+            link.setAttribute("download", "Laporan_Keluar_Masuk_Pelawat.csv");
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
         }
 
-        // Dummy asas fungsi aduan
         async function renderAduanSection() {
-            const formBox = document.getElementById('aduan-form-box');
-            if (currentUserRole === 'guest') {
-                formBox.innerHTML = `<p class="text-xs text-slate-500 text-center">Sila log masuk untuk hantar aduan.</p>`;
-            } else {
-                formBox.innerHTML = `<p class="text-xs font-bold text-slate-700">Modul Aduan Aktif</p>`;
-            }
-            loadAduan();
-        }
-        async function loadAduan() {
             document.getElementById('senaraiAduan').innerHTML = '<p class="text-slate-400 text-center">Tiada aduan baharu.</p>';
         }
     </script>
