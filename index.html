@@ -521,13 +521,17 @@
             renderGuardList(data);
         }
 
-       function renderGuardList(data) {
+      function renderGuardList(data) {
             const container = document.getElementById('guardVisitorList');
             container.innerHTML = '';
             data.forEach(v => {
                 let badgeBg = 'bg-amber-50 text-amber-700';
                 if(v.status === 'Dalam Taman') badgeBg = 'bg-emerald-50 text-emerald-700';
                 if(v.status === 'Sudah Keluar') badgeBg = 'bg-slate-100 text-slate-600';
+
+                // Tetapan disable butang mengikut status semasa
+                let isCheckedIn = v.status === 'Dalam Taman';
+                let isCheckedOut = v.status === 'Sudah Keluar';
 
                 container.innerHTML += `
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-2.5 shadow-sm">
@@ -537,7 +541,7 @@
                             <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${badgeBg}">${v.status}</span>
                         </div>
 
-                        <!-- MAKLUMAT UTAMA UNTUK GUARD CROSS-CHECK -->
+                        <!-- MAKLUMAT UTAMA UNTukan GUARD CROSS-CHECK -->
                         <div class="bg-emerald-50/60 p-2.5 rounded-xl border border-emerald-100/80 space-y-1 text-xs">
                             <div class="flex justify-between items-center">
                                 <span class="text-slate-500">No Rumah Dilawati:</span>
@@ -558,12 +562,14 @@
                             <span>📤 Out: ${v.checkout_time || 'Belum'}</span>
                         </div>
                         
-                        <!-- Butang Tindakan Guard -->
+                        <!-- BUTANG TINDAKAN GUARD DENGAN KUNCI AUTOMATIK -->
                         <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button onclick="guardAction('${v.id}', 'checkin')" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-xl text-xs font-semibold shadow transition">
+                            <button onclick="guardAction('${v.id}', 'checkin')" 
+                                ${isCheckedIn || isCheckedOut ? 'disabled class="bg-slate-300 text-slate-500 cursor-not-allowed py-2 rounded-xl text-xs font-semibold"' : 'class="bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-xl text-xs font-semibold shadow transition"'} >
                                 <i class="fa-solid fa-right-to-bracket mr-1"></i> Check-In
                             </button>
-                            <button onclick="guardAction('${v.id}', 'checkout')" class="bg-rose-600 hover:bg-rose-700 text-white py-2 rounded-xl text-xs font-semibold shadow transition">
+                            <button onclick="guardAction('${v.id}', 'checkout')" 
+                                ${isCheckedOut || !isCheckedIn ? 'disabled class="bg-slate-300 text-slate-500 cursor-not-allowed py-2 rounded-xl text-xs font-semibold"' : 'class="bg-rose-600 hover:bg-rose-700 text-white py-2 rounded-xl text-xs font-semibold shadow transition"'} >
                                 <i class="fa-solid fa-right-from-bracket mr-1"></i> Check-Out
                             </button>
                         </div>
